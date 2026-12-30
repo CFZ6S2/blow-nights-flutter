@@ -6,10 +6,12 @@ import 'package:provider/provider.dart';
 import '../../i18n/i18n.dart';
 import '../../navigation.dart';
 import '../../providers/auth_provider.dart';
+import '../../services/passwords.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/address_autocomplete.dart';
 import '../../widgets/admin_ui.dart';
 import '../../widgets/common.dart';
+import '../../widgets/password_field.dart';
 import 'rrpp_screens.dart';
 
 const _businessRoles = ['venue', 'venueOwner', 'cityAdmin', 'admin', 'superadmin', 'masterPartner', 'door', 'rrpp'];
@@ -38,6 +40,9 @@ class BusinessLoginScreen extends StatefulWidget {
   State<BusinessLoginScreen> createState() => _BusinessLoginScreenState();
 }
 
+/// What a password field is for: signing in, creating one or repeating it.
+enum _Password { current, create, confirm }
+
 class _BusinessLoginScreenState extends State<BusinessLoginScreen> {
   late String _mode = switch (widget.initialType) {
     'rrpp' => 'apply_rrpp',
@@ -60,6 +65,7 @@ class _BusinessLoginScreenState extends State<BusinessLoginScreen> {
   List<Map<String, dynamic>> _cities = [];
   bool _loading = false;
   String _error = '';
+  bool _resetSent = false;
   String? _checkedUid;
 
   I18n get _i18n => context.read<I18n>();
@@ -131,6 +137,7 @@ class _BusinessLoginScreenState extends State<BusinessLoginScreen> {
     setState(() {
       _mode = m;
       _error = '';
+      _resetSent = false;
     });
     if (m == 'apply_cm' || m == 'apply_venue') _loadCities();
   }
@@ -180,6 +187,25 @@ class _BusinessLoginScreenState extends State<BusinessLoginScreen> {
     } finally {
       if (mounted) setState(() => _loading = false);
     }
+  }
+
+  Future<void> _forgotPassword() async {
+    setState(() {
+      _loading = true;
+      _error = '';
+      _resetSent = false;
+    });
+    final result = await requestPasswordReset(_email.text, _i18n.language);
+    if (!mounted) return;
+    setState(() {
+      _loading = false;
+      _resetSent = result == PasswordResetResult.sent;
+      _error = switch (result) {
+        PasswordResetResult.sent => '',
+        PasswordResetResult.needEmail => _i18n.t('password_reset_need_email', fallback: 'Escribe tu email arriba y vuelve a pulsar.'),
+        PasswordResetResult.error => _i18n.t('password_reset_error', fallback: 'No se pudo enviar el enlace. Inténtalo de nuevo en unos minutos.'),
+      };
+    });
   }
 
   Future<void> _apply() async {
@@ -442,32 +468,43 @@ class _BusinessLoginScreenState extends State<BusinessLoginScreen> {
         child: Text(text, textAlign: TextAlign.center, style: tw(12, weight: bold, color: Tw.red400)),
       );
 
-  Widget _field(String label, TextEditingController c, IconData icon, {String? hint, bool obscure = false, TextInputType? kb, bool enabled = true, Color focus = Tw.party}) =>
-      Padding(
+  Widget _field(String label, TextEditingController c, IconData icon, {String? hint, _Password? password, TextInputType? kb, bool enabled = true, Color focus = Tw.party}) {
+    final decoration = adminInputDecoration(hint, focus: focus).copyWith(
+      fillColor: Tw.panelSoft,
+      prefixIcon: Icon(icon, size: 16, color: Tw.inkDim),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: Tw.line)),
+      disabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: Tw.line)),
+      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: focus)),
+    );
+    return Padding(
         padding: const EdgeInsets.only(top: 16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Padding(padding: const EdgeInsets.only(left: 4, bottom: 4), child: Label(label, color: Tw.inkDim, tracking: 0.2)),
           Opacity(
             opacity: enabled ? 1 : 0.6,
-            child: TextField(
-              controller: c,
-              obscureText: obscure,
-              enabled: enabled,
-              keyboardType: kb,
-              onChanged: (_) => setState(() {}),
-              style: tw(14),
-              decoration: adminInputDecoration(hint, focus: focus).copyWith(
-                fillColor: Tw.panelSoft,
-                prefixIcon: Icon(icon, size: 16, color: Tw.inkDim),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: Tw.line)),
-                disabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: Tw.line)),
-                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: focus)),
-              ),
-            ),
+            child: password != null
+                ? PasswordField(
+                    controller: c,
+                    enabled: enabled,
+                    isNew: password != _Password.current,
+                    suggest: password == _Password.create,
+                    confirm: password == _Password.create ? _confirm : null,
+                    onChanged: (_) => setState(() {}),
+                    decoration: decoration,
+                  )
+                : TextField(
+                    controller: c,
+                    enabled: enabled,
+                    keyboardType: kb,
+                    onChanged: (_) => setState(() {}),
+                    style: tw(14),
+                    decoration: decoration,
+                  ),
           ),
         ]),
       );
+  }
 
   Widget _googleButton(String label) => Pressable(
         onTap: _loading ? () {} : _google,
@@ -500,7 +537,25 @@ class _BusinessLoginScreenState extends State<BusinessLoginScreen> {
           if (_error.isNotEmpty) _errorBox(_error),
           _field(context.t('business_login_corporate_email', fallback: 'Email Corporativo'), _email, Icons.email,
               hint: 'gerencia@milocal.com', kb: TextInputType.emailAddress, focus: Tw.indigo500),
-          _field(context.t('business_login_password', fallback: 'Contraseña'), _password, Icons.lock, hint: '••••••••', obscure: true, focus: Tw.indigo500),
+          _field(context.t('business_login_password', fallback: 'Contraseña'), _password, Icons.lock,
+              hint: '••••••••', password: _Password.current, focus: Tw.indigo500),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              onPressed: _loading ? null : _forgotPassword,
+              style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 4)),
+              child: Text(context.t('password_forgot', fallback: '¿Has olvidado tu contraseña?'), style: tw(12, weight: bold, color: Tw.sun)),
+            ),
+          ),
+          if (_resetSent)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Text(
+                context.t('password_reset_sent',
+                    fallback: 'Si hay una cuenta con ese email, te llegará un enlace para crear una contraseña nueva. Mira también en spam.'),
+                style: tw(12, color: Tw.live),
+              ),
+            ),
           const SizedBox(height: 16),
           AdminButton(
             label: _loading ? context.t('business_login_verifying', fallback: 'Verificando...') : context.t('business_login_enter', fallback: 'Entrar'),
@@ -669,8 +724,8 @@ class _BusinessLoginScreenState extends State<BusinessLoginScreen> {
         ),
         _field(context.t('business_login_phone', fallback: 'Teléfono'), _phone, Icons.phone, hint: '+34 600 000 000', kb: TextInputType.phone),
         if (venue && user == null) ...[
-          _field(context.t('business_login_create_password', fallback: 'Crear Contraseña'), _password, Icons.lock, hint: '••••••••', obscure: true),
-          _field(context.t('business_login_confirm_password', fallback: 'Confirmar Contraseña'), _confirm, Icons.lock, hint: '••••••••', obscure: true),
+          _field(context.t('business_login_create_password', fallback: 'Crear Contraseña'), _password, Icons.lock, hint: '••••••••', password: _Password.create),
+          _field(context.t('business_login_confirm_password', fallback: 'Confirmar Contraseña'), _confirm, Icons.lock, hint: '••••••••', password: _Password.confirm),
         ],
         if (!venue) ...[
           const SizedBox(height: 16),

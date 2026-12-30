@@ -15,6 +15,7 @@ import '../../providers/auth_provider.dart';
 import '../../providers/platform_settings.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/password_field.dart';
 
 /// Port of app/[city]/profile/page.tsx
 class ProfileScreen extends StatefulWidget {
@@ -527,17 +528,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       decoration: dec(context.t('credentials.username_placeholder', fallback: 'username (letras, números, _)')),
                     ),
                     const SizedBox(height: 12),
-                    TextField(
+                    PasswordField(
                       controller: _credPass,
-                      obscureText: true,
-                      style: tw(14),
+                      suggest: true,
+                      confirm: _credConfirm,
                       decoration: dec(context.t('credentials.password_placeholder', fallback: 'Contraseña (mín. 6 caracteres)')),
                     ),
                     const SizedBox(height: 12),
-                    TextField(
+                    PasswordField(
                       controller: _credConfirm,
-                      obscureText: true,
-                      style: tw(14),
+                      isNew: true,
                       decoration: dec(context.t('credentials.confirm_placeholder', fallback: 'Confirmar contraseña')),
                     ),
                     if (_credError != null) ...[

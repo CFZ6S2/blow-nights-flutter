@@ -16,6 +16,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/address_autocomplete.dart';
 import '../../widgets/admin_ui.dart';
 import '../../widgets/common.dart';
+import '../../widgets/password_field.dart';
 
 /// Independent RRPP, as the web's features/rrpp: sign-up from the business access, the RRPP panel (QR packs, own
 /// events, passes with a link for each guest).
@@ -133,12 +134,15 @@ class _RRPPSignupFormState extends State<RRPPSignupForm> {
     }
   }
 
-  Widget _input(String label, TextEditingController c, {String? hint, TextInputType? type, bool obscure = false, bool enabled = true}) => Padding(
+  Widget _input(String label, TextEditingController c, {String? hint, TextInputType? type, bool newPassword = false, bool enabled = true}) => Padding(
         padding: const EdgeInsets.only(bottom: 14),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Label(label, size: 10, weight: black, color: Tw.inkDim, tracking: 0.2),
           const SizedBox(height: 6),
-          TextField(controller: c, enabled: enabled, keyboardType: type, obscureText: obscure, style: tw(14), decoration: adminInputDecoration(hint, focus: Tw.live)),
+          if (newPassword)
+            PasswordField(controller: c, enabled: enabled, suggest: true, decoration: adminInputDecoration(hint, focus: Tw.live))
+          else
+            TextField(controller: c, enabled: enabled, keyboardType: type, style: tw(14), decoration: adminInputDecoration(hint, focus: Tw.live)),
         ]),
       );
 
@@ -196,7 +200,7 @@ class _RRPPSignupFormState extends State<RRPPSignupForm> {
           Padding(padding: const EdgeInsets.only(bottom: 12), child: Text(_error, textAlign: TextAlign.center, style: tw(12, weight: bold, color: Tw.red400))),
         _input(context.t('rrpp_signup_nick', fallback: 'Nombre artístico'), _nick, hint: context.t('rrpp_signup_nick_placeholder', fallback: 'Cómo te conocen en la noche')),
         _input(context.t('business_login_contact_email', fallback: 'Email de Contacto'), _email, hint: 'tu@email.com', type: TextInputType.emailAddress, enabled: user == null),
-        if (user == null) _input(context.t('business_login_create_password', fallback: 'Crear Contraseña'), _password, hint: '••••••••', obscure: true),
+        if (user == null) _input(context.t('business_login_create_password', fallback: 'Crear Contraseña'), _password, hint: '••••••••', newPassword: true),
         _input(context.t('business_login_phone', fallback: 'Teléfono'), _phone, hint: '+34 600 000 000', type: TextInputType.phone),
         Label(context.t('rrpp_signup_city', fallback: 'Tu ciudad'), size: 10, weight: black, color: Tw.inkDim, tracking: 0.2),
         const SizedBox(height: 6),
