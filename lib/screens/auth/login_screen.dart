@@ -13,6 +13,7 @@ import '../../navigation.dart';
 import '../../providers/auth_provider.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/password_field.dart';
 
 /// Port of app/login/page.tsx
 class LoginScreen extends StatefulWidget {
@@ -320,11 +321,8 @@ class _LoginScreenState extends State<LoginScreen> {
         decoration: InputDecoration(hintText: context.t('login.username_placeholder', fallback: 'Tu username'), counterText: ''),
       ),
       const SizedBox(height: 12),
-      TextField(
+      PasswordField(
         controller: _password,
-        obscureText: true,
-        autofillHints: const [AutofillHints.password],
-        style: tw(14),
         onSubmitted: (_) => canSubmit ? _usernameLogin() : null,
         decoration: InputDecoration(hintText: context.t('login.password_placeholder', fallback: 'Contraseña')),
       ),
@@ -342,6 +340,12 @@ class _LoginScreenState extends State<LoginScreen> {
           _error = '';
         }),
         child: Label(context.t('common.cancel', fallback: 'Cancelar'), color: Tw.inkDim, weight: FontWeight.w400),
+      ),
+      Text(
+        context.t('password_forgot_username',
+            fallback: '¿Has olvidado la contraseña? Entra como la primera vez (Google, Apple o email) y pon una nueva en tu perfil.'),
+        textAlign: TextAlign.center,
+        style: tw(12, color: Tw.inkDim),
       ),
     ]);
   }
