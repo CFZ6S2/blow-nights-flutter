@@ -3,7 +3,6 @@ import 'package:firebase_auth/firebase_auth.dart' hide AuthProvider;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:qr_flutter/qr_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../i18n/i18n.dart';
@@ -15,14 +14,11 @@ import '../../widgets/admin_ui.dart';
 import '../../widgets/common.dart';
 
 /// Independent RRPP, as the web's features/rrpp: sign-up from the business access, the RRPP panel (QR packs, own
-/// events, passes with a link for each guest, door link) and saved door links for scanners.
+/// events, passes with a link for each guest).
 
 // Pack sizes createRRPPQRPackageCheckout accepts, at 0,50 € each.
 const _packs = [25, 50, 100, 250];
 const _otherCity = '__other__';
-
-String rrppDoorUrl(String venueId, String eventId, String token) =>
-    '$webBase/door?venue=${Uri.encodeComponent(venueId)}&event=${Uri.encodeComponent(eventId)}&token=${Uri.encodeComponent(token)}';
 
 void _whatsapp(String text) => launchUrl(Uri.parse('https://wa.me/?text=${Uri.encodeComponent(text)}'), mode: LaunchMode.externalApplication);
 
@@ -228,7 +224,7 @@ class _RRPPSignupFormState extends State<RRPPSignupForm> {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-/// The RRPP panel: QR balance and packs, its events, passes with a link for each guest and the door link.
+/// The RRPP panel: QR balance and packs, its events and passes with a link for each guest.
 /// Nothing is charged through the app.
 class RRPPPanel extends StatefulWidget {
   final bool success;
@@ -673,34 +669,7 @@ class _EventDetailState extends State<_EventDetail> {
 
   @override
   Widget build(BuildContext context) {
-    final e = widget.event;
-    final door = rrppDoorUrl('${e['venueId']}', '${e['eventId']}', '${e['doorToken']}');
     return Column(children: [
-      _box(Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(context.t('rrpp_door_title', fallback: 'Enlace de puerta'), style: tw(15, weight: bold)),
-        const SizedBox(height: 4),
-        Text(context.t('rrpp_door_desc', fallback: 'Pásaselo a quien escanee en la puerta: no necesita cuenta. Si tiene cuenta, puede guardarlo y escanear desde la app.'),
-            style: tw(12, color: Tw.inkSoft)),
-        const SizedBox(height: 12),
-        Center(
-          child: Container(padding: const EdgeInsets.all(10), color: Tw.white, child: QrImageView(data: door, size: 150, backgroundColor: Tw.white)),
-        ),
-        const SizedBox(height: 10),
-        Text(door, style: tw(10, color: Tw.inkDim).copyWith(fontFamily: 'monospace')),
-        const SizedBox(height: 10),
-        Row(children: [
-          Expanded(child: AdminButton(label: context.t('rrpp_copy', fallback: 'Copiar'), color: Tw.lineSoft, expand: true, onTap: () => _copy(context, door))),
-          const SizedBox(width: 10),
-          Expanded(
-            child: AdminButton(
-              label: 'WhatsApp',
-              color: Tw.green600,
-              expand: true,
-              onTap: () => _whatsapp(_i18n.t('rrpp_door_message', fallback: 'Enlace para escanear los pases de {{event}}: {{url}}', params: {'event': e['title'], 'url': door})),
-            ),
-          ),
-        ]),
-      ])),
       _box(Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(context.t('rrpp_issue_title', fallback: 'Emitir pases'), style: tw(15, weight: bold)),
         const SizedBox(height: 4),
@@ -757,199 +726,5 @@ class _EventDetailState extends State<_EventDetail> {
             ),
       ])),
     ]);
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-/// Footer of the door scanner: keep this door link in the account (saveDoorAccess) to open it later from
-/// "Mis puertas". Without an account, a quick sign-up (name, email, password or Google), no full profile.
-class SaveDoorBar extends StatefulWidget {
-  final String eventId, venueId, token;
-  const SaveDoorBar({super.key, required this.eventId, required this.venueId, required this.token});
-
-  @override
-  State<SaveDoorBar> createState() => _SaveDoorBarState();
-}
-
-class _SaveDoorBarState extends State<SaveDoorBar> {
-  bool _saved = false;
-  bool _busy = false;
-  String _error = '';
-
-  Future<void> _save() => callFn('saveDoorAccess', {'eventId': widget.eventId, 'venueId': widget.venueId, 'token': widget.token});
-
-  Future<void> _saveNow() async {
-    setState(() {
-      _busy = true;
-      _error = '';
-    });
-    try {
-      await _save();
-      if (mounted) setState(() => _saved = true);
-    } catch (e) {
-      if (mounted) setState(() => _error = errorMessage(e, context.read<I18n>().t('door_save_error', fallback: 'No se pudo guardar la puerta.')));
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  Future<void> _signUpSheet() async {
-    final name = TextEditingController();
-    final email = TextEditingController();
-    final password = TextEditingController();
-    var busy = false;
-    var error = '';
-    final saved = await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: const Color(0xFF11131F),
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setLocal) => Padding(
-          padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + MediaQuery.of(ctx).viewInsets.bottom),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text(ctx.t('door_save_title', fallback: 'Guardar esta puerta'), style: tw(16, weight: bold)),
-            const SizedBox(height: 12),
-            AdminButton(
-              label: ctx.t('business_login_continue_with_google', fallback: 'Continuar con Google'),
-              color: Tw.white,
-              textColor: Tw.panel,
-              expand: true,
-              onTap: busy
-                  ? null
-                  : () async {
-                      try {
-                        await ctx.read<AuthProvider>().loginWithGoogle();
-                        await _save();
-                        if (ctx.mounted) Navigator.of(ctx).pop(true);
-                      } catch (e) {
-                        setLocal(() => error = errorMessage(e, ''));
-                      }
-                    },
-            ),
-            const SizedBox(height: 10),
-            TextField(controller: name, style: tw(14), decoration: adminInputDecoration(ctx.t('door_save_name', fallback: 'Tu nombre'))),
-            const SizedBox(height: 8),
-            TextField(controller: email, keyboardType: TextInputType.emailAddress, style: tw(14), decoration: adminInputDecoration('Email')),
-            const SizedBox(height: 8),
-            TextField(controller: password, obscureText: true, style: tw(14), decoration: adminInputDecoration(ctx.t('door_save_password', fallback: 'Contraseña'))),
-            if (error.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text(error, style: tw(12, color: Tw.red400))),
-            const SizedBox(height: 12),
-            AdminButton(
-              label: busy ? '…' : ctx.t('door_save_submit', fallback: 'Crear cuenta y guardar'),
-              expand: true,
-              loading: busy,
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              onTap: busy
-                  ? null
-                  : () async {
-                      setLocal(() {
-                        busy = true;
-                        error = '';
-                      });
-                      try {
-                        final cred = await FirebaseAuth.instance.createUserWithEmailAndPassword(email: email.text.trim(), password: password.text);
-                        await cred.user!.updateDisplayName(name.text.trim());
-                        await _save();
-                        if (ctx.mounted) Navigator.of(ctx).pop(true);
-                      } on FirebaseAuthException catch (e) {
-                        setLocal(() {
-                          busy = false;
-                          error = e.code == 'email-already-in-use'
-                              ? ctx.read<I18n>().t('door_account_exists', fallback: 'Ya hay una cuenta con ese email: entra con ella y pulsa guardar.')
-                              : errorMessage(e, ctx.read<I18n>().t('door_save_error', fallback: 'No se pudo guardar la puerta.'));
-                        });
-                      } catch (e) {
-                        setLocal(() {
-                          busy = false;
-                          error = errorMessage(e, ctx.read<I18n>().t('door_save_error', fallback: 'No se pudo guardar la puerta.'));
-                        });
-                      }
-                    },
-            ),
-          ]),
-        ),
-      ),
-    );
-    name.dispose();
-    email.dispose();
-    password.dispose();
-    if (saved == true && mounted) setState(() => _saved = true);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (_saved) return Text(context.t('door_saved', fallback: 'Puerta guardada: la tienes en «Mis puertas».'), textAlign: TextAlign.center, style: tw(11, color: Tw.live));
-    final user = context.watch<AuthProvider>().user;
-    return TextButton(
-      onPressed: _busy ? null : (user != null ? _saveNow : _signUpSheet),
-      child: Text(
-        _error.isNotEmpty
-            ? _error
-            : user != null
-                ? context.t('door_save_btn', fallback: 'Guardar esta puerta en mi cuenta')
-                : context.t('door_save_prompt', fallback: 'Sin login. ¿Escaneas a menudo? Guarda esta puerta en una cuenta y ábrela desde la app.'),
-        textAlign: TextAlign.center,
-        style: tw(11, color: Tw.inkDim),
-      ),
-    );
-  }
-}
-
-/// "Mis puertas": the door links saved in the account; each one opens the door scanner.
-class MyDoorsScreen extends StatelessWidget {
-  const MyDoorsScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final user = context.watch<AuthProvider>().user;
-    return Scaffold(
-      backgroundColor: const Color(0xFF07080D),
-      appBar: AppBar(backgroundColor: Colors.transparent, title: Text(context.t('door_my_doors', fallback: 'Mis puertas'), style: tw(18, weight: black))),
-      body: user == null
-          ? Padding(
-              padding: const EdgeInsets.all(24),
-              child: Text.rich(TextSpan(children: [
-                TextSpan(text: '${context.t('door_my_doors_login', fallback: 'Abre el enlace de puerta que te ha pasado el RRPP o el local. Si guardaste puertas en tu cuenta,')} '),
-                WidgetSpan(
-                  alignment: PlaceholderAlignment.baseline,
-                  baseline: TextBaseline.alphabetic,
-                  child: GestureDetector(
-                    onTap: () => openRoute(context, AppRoute.login),
-                    child: Text(context.t('door_my_doors_login_link', fallback: 'inicia sesión'), style: tw(14, weight: bold, color: Tw.sun)),
-                  ),
-                ),
-                const TextSpan(text: '.'),
-              ]), style: tw(14, color: Tw.inkSoft)),
-            )
-          : FutureBuilder<QuerySnapshot<Map<String, dynamic>>>(
-              future: FirebaseFirestore.instance.collection('users').doc(user.uid).collection('doors').orderBy('savedAt', descending: true).get(),
-              builder: (context, snap) {
-                if (!snap.hasData) return const Center(child: CircularProgressIndicator(strokeWidth: 2, color: Tw.party));
-                final doors = snap.data!.docs.map((d) => d.data()).toList();
-                if (doors.isEmpty) {
-                  return Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Text(context.t('door_my_doors_empty', fallback: 'Aún no tienes puertas guardadas. Abre un enlace de puerta y pulsa «Guardar esta puerta».'),
-                        style: tw(14, color: Tw.inkSoft)),
-                  );
-                }
-                return ListView(padding: const EdgeInsets.all(16), children: [
-                  for (final d in doors)
-                    Pressable(
-                      onTap: () => openRoute(context, AppRoute.door, args: {'venue': '${d['venueId'] ?? ''}', 'event': '${d['eventId']}', 'token': '${d['token']}'}),
-                      child: Container(
-                        margin: const EdgeInsets.only(bottom: 12),
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(color: const Color(0xFF11131F), borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFF23273F))),
-                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text('${d['title'] ?? ''}', style: tw(15, weight: bold)),
-                          Text([d['venueName'], d['date']].where((v) => v != null && '$v'.isNotEmpty).join(' · '), style: tw(12, color: Tw.inkSoft)),
-                        ]),
-                      ),
-                    ),
-                ]);
-              },
-            ),
-    );
   }
 }

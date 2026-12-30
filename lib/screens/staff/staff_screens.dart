@@ -251,12 +251,19 @@ class StaffHomeScreen extends StatelessWidget {
                 if (auth.user?.displayName?.isNotEmpty == true)
                   Text(auth.user!.displayName!, textAlign: TextAlign.center, style: tw(14, color: Tw.inkSoft)),
                 const SizedBox(height: 24),
-                if (scopes.contains('door'))
-                  tile('door', Icons.qr_code_scanner, context.t('staff_home.door', fallback: 'Puerta'),
-                      context.t('staff_home.door_desc', fallback: 'Validar entradas'), () => openRoute(context, AppRoute.scanner)),
                 if (scopes.contains('bar'))
                   tile('bar', Icons.local_bar, context.t('staff_home.bar', fallback: 'Barra'),
-                      context.t('staff_home.bar_desc', fallback: 'Canjear consumiciones'), () => openRoute(context, AppRoute.barScanner, args: {'venue': venueId})),
+                      context.t('staff_home.bar_desc', fallback: 'Canjear consumiciones'), () => openRoute(context, AppRoute.barScanner, args: {'venue': venueId}))
+                else ...[
+                  // Accounts invited only for the door: tickets are read with TCS Gate now.
+                  Text(context.t('door_moved_title', fallback: 'La puerta ahora es TCS Gate'), textAlign: TextAlign.center, style: tw(18, weight: black)),
+                  const SizedBox(height: 8),
+                  Text(
+                    context.t('door_moved_text', fallback: 'Blow Nights ya no valida entradas. Pide al organizador el enlace de portero de TCS Gate.'),
+                    textAlign: TextAlign.center,
+                    style: tw(13, color: Tw.inkSoft),
+                  ),
+                ],
                 TextButton(
                   onPressed: () => context.read<AuthProvider>().logout(),
                   child: Text(context.t('staff_home.logout', fallback: 'Cerrar sesión'), style: tw(13, weight: bold, color: Tw.inkSoft)),
