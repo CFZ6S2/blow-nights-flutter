@@ -3090,6 +3090,17 @@
   },
   "dynamic_qr_unavailable": "פתח את הכרטיס עם חיבור לאינטרנט כדי לראות את קוד ה-QR.",
   "door_camera_needed_app": "לאימות צריך את המצלמה: אפשר אותה בהגדרות האפליקציה. תקף רק קוד ה-QR הדינמי בטלפון של הלקוח.",
+  "rrpp_event_capacity": "תפוסה חוקית של המקום",
+  "rrpp_event_guests": "כמה אנשים צפויים",
+  "rrpp_event_capacity_hint": "TCS Gate מנהלת את הכניסה ועוצרת במספר הזה.",
+  "rrpp_event_code": "קוד המקום (אם יש לו אחראי)",
+  "rrpp_event_code_hint": "מי שמנהל את המקום מפיק אותו בלוח של TCS Gate.",
+  "rrpp_door_title": "Door link",
+  "rrpp_door_message": "Link to scan the passes for {{event}}: {{url}}",
+  "rrpp_door_desc_tcs": "קישור הדלת של TCS Gate. שלחו אותו למי שסורק בכניסה: הוא נפתח בכל טלפון, בלי חשבון.",
+  "rrpp_pass_pending": "ממתין",
+  "rrpp_issue_refused": "אין מקום ל: {{names}}. ה-QR שלהם חזרו ליתרה שלך.",
+  "rrpp_issue_pending": "TCS Gate לא ענתה עבור: {{names}}. לחצו על שליחה חוזרת אצל כל אחד בעוד דקה.",
   "tcs_gate": {
     "event_no_door": "האירוע הזה לא משתמש ב-TCS Gate: אי אפשר לבדוק את הכרטיסים שלו בכניסה."
   },
