@@ -6,7 +6,6 @@ import '../../../i18n/i18n.dart';
 import '../../../theme/app_theme.dart';
 import '../../../widgets/admin_ui.dart';
 import '../../../widgets/common.dart';
-import 'staff_invite_panel.dart';
 
 const _panel = Color(0xFF11131F);
 const _panelBorder = Color(0xFF23273F);
@@ -26,8 +25,8 @@ InputDecoration _fieldDeco(String hint) => InputDecoration(
       focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Tw.party)),
     );
 
-/// Port of components/venue-admin/DoorTab.tsx: quick bar staff invites + named accounts.
-/// The door is TCS Gate's: no door links or door accounts here.
+/// Port of components/venue-admin/DoorTab.tsx: the staff accounts from before TCS Gate read tickets and drinks. No new
+/// ones; the owner can only remove them.
 class DoorTab extends StatefulWidget {
   final String venueId;
   const DoorTab({super.key, required this.venueId});
@@ -40,9 +39,6 @@ class _DoorTabState extends State<DoorTab> {
   final _db = FirebaseFirestore.instance;
   List<Map<String, dynamic>> _employees = [];
   bool _loading = true;
-  final _name = TextEditingController();
-  final _email = TextEditingController();
-  final _password = TextEditingController();
 
   I18n get _i18n => context.read<I18n>();
 
@@ -50,14 +46,6 @@ class _DoorTabState extends State<DoorTab> {
   void initState() {
     super.initState();
     _fetchEmployees();
-  }
-
-  @override
-  void dispose() {
-    _name.dispose();
-    _email.dispose();
-    _password.dispose();
-    super.dispose();
   }
 
   Future<void> _fetchEmployees() async {
@@ -71,22 +59,9 @@ class _DoorTabState extends State<DoorTab> {
     if (mounted) setState(() => _loading = false);
   }
 
-  Future<void> _add() async {
-    if (_name.text.isEmpty || !_email.text.contains('@') || _password.text.length < 6) return;
+  Future<void> _revoke(String uid) async {
     try {
-      await callFn('createDoorEmployee', {'venueId': widget.venueId, 'email': _email.text, 'password': _password.text, 'name': _name.text});
-      _name.clear();
-      _email.clear();
-      _password.clear();
-      _fetchEmployees();
-    } catch (_) {
-      if (mounted) showToast(context, _i18n.t('door_tab.error_add'), error: true);
-    }
-  }
-
-  Future<void> _toggle(String uid, bool active) async {
-    try {
-      await callFn(active ? 'revokeDoorEmployee' : 'reactivateDoorEmployee', {'venueId': widget.venueId, 'uid': uid});
+      await callFn('revokeDoorEmployee', {'venueId': widget.venueId, 'uid': uid});
       _fetchEmployees();
     } catch (_) {
       if (mounted) showToast(context, _i18n.t('door_tab.error_toggle'), error: true);
@@ -95,37 +70,16 @@ class _DoorTabState extends State<DoorTab> {
 
   @override
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        StaffInvitePanel(venueId: widget.venueId, onChanged: _fetchEmployees),
-        const SizedBox(height: 24),
         AdminCard(
           radius: 16,
           color: _panel,
           borderColor: _panelBorder,
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text(context.t('door_tab.employees_section_title', fallback: 'Cuentas Nominales de Puerta'), style: tw(20, weight: bold)),
+            Text(context.t('bar_moved_title', fallback: 'La barra ahora es TCS Gate'), style: tw(20, weight: bold)),
             Text(
-              context.t('door_tab.employees_section_desc',
-                  fallback: 'Opcional: Crea cuentas con email y contraseña para tus empleados si prefieres auditoría nominal de accesos.'),
+              context.t('bar_moved_accounts',
+                  fallback: 'Las entradas y las copas se leen con TCS Gate. Estas son las cuentas de personal que ya tenías: puedes quitarlas.'),
               style: tw(12, color: Tw.inkSoft),
-            ),
-            const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(color: _formBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: _formBorder)),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                TextField(controller: _name, style: tw(14), decoration: _fieldDeco(context.t('door_tab.name_placeholder'))),
-                const SizedBox(height: 8),
-                TextField(
-                  controller: _email,
-                  keyboardType: TextInputType.emailAddress,
-                  style: tw(14),
-                  decoration: _fieldDeco(context.t('door_tab.email_placeholder')),
-                ),
-                const SizedBox(height: 8),
-                TextField(controller: _password, obscureText: true, style: tw(14), decoration: _fieldDeco(context.t('door_tab.password_placeholder'))),
-                const SizedBox(height: 8),
-                AdminButton(label: context.t('door_tab.add'), expand: true, padding: const EdgeInsets.symmetric(vertical: 12), onTap: _add),
-              ]),
             ),
             const SizedBox(height: 24),
             if (_loading)
@@ -160,12 +114,8 @@ class _DoorTabState extends State<DoorTab> {
                             color: emp['active'] == true ? Tw.live : Tw.red400, tracking: 0),
                       ]),
                     ),
-                    AdminButton(
-                      label: emp['active'] == true ? context.t('door_tab.revoke_access') : context.t('door_tab.reactivate'),
-                      color: emp['active'] == true ? Tw.red400 : Tw.live,
-                      outlined: true,
-                      onTap: () => _toggle(emp['id'] as String, emp['active'] == true),
-                    ),
+                    if (emp['active'] == true)
+                      AdminButton(label: context.t('door_tab.revoke_access'), color: Tw.red400, outlined: true, onTap: () => _revoke(emp['id'] as String)),
                   ]),
                 ),
               if (_employees.isEmpty)

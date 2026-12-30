@@ -27,7 +27,7 @@ const _roleOptions = [
   _RoleOption('admin', 'Admin', Icons.admin_panel_settings, Tw.purple400, '/admin'),
   _RoleOption('superadmin', 'Super Admin', Icons.local_police, Tw.red400, '/super-admin'),
   _RoleOption('rrpp', 'RRPP', Icons.badge, Tw.sun, '/'),
-  _RoleOption('door', 'Personal de barra', Icons.local_bar, Tw.orange400, '/staff'),
+  _RoleOption('door', 'Personal (antiguo)', Icons.local_bar, Tw.orange400, '/staff'),
 ];
 
 /// Port of features/super-admin/UsersPanel.tsx + hooks/useUsers.ts ("usuarios" and "roles" tabs).

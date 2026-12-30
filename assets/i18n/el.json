@@ -128,8 +128,7 @@
     "city_change": "Αλλαγή πόλης",
     "my_plans": "Τα ρίγη μου",
     "my_tickets": "Οι καταχωρήσεις μου",
-    "my_chats": "Οι συνομιλίες μου",
-    "staff_scanners": "Σαρωτές του μαγαζιού"
+    "my_chats": "Οι συνομιλίες μου"
   },
   "chat": {
     "title": "Οι Συνομιλίες Σου",
@@ -1835,7 +1834,7 @@
   "venue_admin_stat_revenue": "Revenue",
   "venue_admin_anonymous": "Anonymous",
   "venue_admin_no_event": "Χωρίς εκδήλωση",
-  "tab_door": "Προσωπικό μπαρ",
+  "tab_door": "Προσωπικό (παλιό)",
   "tab_promoters": "Promoters",
   "city.buy_tickets": "Buy Tickets",
   "city.buy_tickets_desc": "Public catalog of available tickets",
@@ -1892,20 +1891,12 @@
   },
   "door_tab": {
     "title": "Door Employees",
-    "name_placeholder": "Name",
-    "email_placeholder": "Email",
-    "password_placeholder": "Password",
-    "add": "Add",
     "loading": "Loading...",
     "active_status": "Active (Can Scan)",
     "revoked_status": "Revoked",
     "revoke_access": "Revoke Access",
-    "reactivate": "Reactivate",
     "empty": "No employees registered.",
-    "error_add": "Error adding employee. Please try again.",
-    "error_toggle": "Error updating employee. Please try again.",
-    "employees_section_title": "Λογαριασμοί προσωπικού μπαρ",
-    "employees_section_desc": "Προαιρετικά: Δημιουργήστε λογαριασμούς με email και κωδικό πρόσβασης για τους υπαλλήλους σας, εάν προτιμάτε τον έλεγχο ονομαστικής πρόσβασης."
+    "error_toggle": "Error updating employee. Please try again."
   },
   "venue_config": {
     "save_success": "Configuration saved successfully.",
@@ -2631,7 +2622,7 @@
   "business_mod_drinks_tagline": "Eliminate bar queues and paper token fraud",
   "business_mod_drinks_feat1": "Admission-included drinks redeemed with a single screen tap at the bar.",
   "business_mod_drinks_feat2": "Digital cocktail menu and advance pre-sales for bottles and mixed drinks.",
-  "business_mod_drinks_feat3": "Ultra-fast bartender scanner built for smartphones, tablets, or existing POS.",
+  "business_mod_drinks_feat3": "Τα ποτά διαβάζονται στο μπαρ με το TCS Gate, σε οποιοδήποτε κινητό.",
   "business_mod_drinks_custom": "Tailor premium spirit upgrades and brand supplements directly from your stock.",
   "business_mod_door_title": "Door Access & Turnstile Control",
   "business_mod_door_tagline": "Scan under 0.4s without purchasing proprietary hardware",
@@ -3040,45 +3031,16 @@
   "landing_clubs_cta_rrpp": "Είμαι promoter",
   "map_rrpp_party": "Πάρτι promoter · είσοδος μέσω του promoter",
   "staff_invite": {
-    "title": "Προσθήκη προσωπικού",
-    "desc": "Δημιούργησε ένα QR ώστε η ομάδα σου να μπαίνει μόνο με το όνομά της, χωρίς email ή κωδικό. Ισχύει 24 ώρες, για πολλά άτομα.",
     "scope_door": "Είσοδος (εισιτήρια)",
     "scope_bar": "Μπαρ (ποτά)",
-    "create": "Δημιουργία QR",
-    "scan_hint": "Το σκανάρουν με την κάμερα του κινητού ή στην εφαρμογή, στο «Δουλεύω σε μαγαζί».",
-    "nfc_hint": "Από την εφαρμογή Android μπορείς επίσης να πλησιάσεις το κινητό σου σε αυτό του υπαλλήλου (NFC).",
-    "copy": "Αντιγραφή συνδέσμου",
-    "copied": "Ο σύνδεσμος αντιγράφηκε",
-    "whatsapp": "Αποστολή με WhatsApp",
-    "whatsapp_text": "Γίνε μέλος της ομάδας του {{venue}} στο Blow Nights:",
-    "expires": "Λήγει: {{time}}",
-    "uses": "Μπήκαν: {{count}}",
-    "revoke": "Απενεργοποίηση",
-    "revoked": "Η πρόσκληση απενεργοποιήθηκε",
-    "live_title": "Ενεργές προσκλήσεις",
-    "error": "Δεν ήταν δυνατή η δημιουργία της πρόσκλησης.",
     "joined_by_invite": "Μπήκε με πρόσκληση"
   },
   "staff_join": {
-    "title": "Γίνε μέλος της ομάδας",
-    "subtitle": "Προσωπικό του {{venue}}",
-    "scopes": "Θα μπορείς να σκανάρεις:",
-    "name_label": "Το όνομά σου",
-    "name_placeholder": "Π.χ. Λάουρα",
-    "cta": "Είσοδος",
-    "session_note": "Αν υπάρχει ανοιχτή σύνδεση σε αυτή τη συσκευή, θα κλείσει.",
-    "invalid": "Αυτή η πρόσκληση δεν ισχύει ή έληξε. Ζήτα καινούρια από το μαγαζί.",
-    "failed": "Δεν ήταν δυνατή η ολοκλήρωση. Δοκιμάστε ξανά σε λίγο.",
-    "loading": "Έλεγχος πρόσκλησης…"
+    "failed": "Δεν ήταν δυνατή η ολοκλήρωση. Δοκιμάστε ξανά σε λίγο."
   },
   "staff_home": {
-    "title": "Προσωπικό του {{venue}}",
-    "bar": "Μπαρ",
-    "bar_desc": "Εξαργύρωση ποτών",
-    "logout": "Αποσύνδεση",
-    "not_staff": "Αυτή η οθόνη είναι για το προσωπικό ενός μαγαζιού. Ζήτα από το μαγαζί ένα QR πρόσβασης."
+    "logout": "Αποσύνδεση"
   },
-  "venue_admin_scan_drinks": "Σάρωση ποτών",
   "reference_venue": {
     "badge": "Σημείο αναφοράς",
     "not_associated": "Αυτό το μαγαζί δεν συνδέεται ακόμα με το Blow Nights",
@@ -3131,9 +3093,10 @@
   },
   "dynamic_qr_unavailable": "Άνοιξε το εισιτήριο με σύνδεση για να δεις το QR.",
   "door_camera_needed_app": "Για την επικύρωση χρειάζεται η κάμερα: επίτρεψέ την στις ρυθμίσεις της εφαρμογής. Ισχύει μόνο το δυναμικό QR στο κινητό του πελάτη.",
-  "door_moved_title": "Η πόρτα είναι πλέον στο TCS Gate",
-  "door_moved_text": "Το Blow Nights δεν ελέγχει πλέον εισιτήρια. Ζήτησε από τον διοργανωτή τον σύνδεσμο πόρτας του TCS Gate.",
   "tcs_gate": {
     "event_no_door": "Αυτή η εκδήλωση δεν χρησιμοποιεί το TCS Gate: τα εισιτήριά της δεν μπορούν να ελεγχθούν στην πόρτα."
-  }
+  },
+  "bar_moved_title": "Το μπαρ είναι πλέον στο TCS Gate",
+  "bar_moved_text": "Το Blow Nights δεν διαβάζει πλέον ποτά. Ζήτησε από το μαγαζί τον σύνδεσμο μπαρ του TCS Gate.",
+  "bar_moved_accounts": "Τα εισιτήρια και τα ποτά διαβάζονται με το TCS Gate. Αυτοί είναι οι λογαριασμοί προσωπικού που είχες ήδη: μπορείς να τους αφαιρέσεις."
 }

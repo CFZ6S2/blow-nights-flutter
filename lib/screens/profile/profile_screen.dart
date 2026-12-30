@@ -199,8 +199,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
       (context.t('profile.edit_profile', fallback: 'Ajustes'), Icons.settings, AppRoute.setupProfile, const Color(0xFFE2E8F0)),
       if (p.role == 'venueOwner' || p.role == 'admin')
         (context.t('profile.venue_panel', fallback: 'Panel de Local'), Icons.storefront, AppRoute.venueAdmin, Tw.sun),
-      if (p.role == 'door')
-        (context.t('profile.staff_scanners', fallback: 'Escáneres del local'), Icons.qr_code_scanner, AppRoute.staffHome, Tw.sun),
       if (p.role == 'rrpp') (context.t('rrpp_panel_title', fallback: 'RRPP independiente'), Icons.confirmation_number, AppRoute.pr, Tw.live),
       if (_hasClaims) (context.t('venue_claim.my_claims'), Icons.storefront, AppRoute.venueClaims, Tw.purple400),
     ];

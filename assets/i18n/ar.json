@@ -128,8 +128,7 @@
     "city_change": "تغيير المدينة",
     "my_plans": "قشعريرة بلدي",
     "my_tickets": "إدخالاتي",
-    "my_chats": "دردشاتي",
-    "staff_scanners": "ماسحات المكان"
+    "my_chats": "دردشاتي"
   },
   "chat": {
     "title": "دردشاتك",
@@ -1835,7 +1834,7 @@
   "venue_admin_stat_revenue": "Revenue",
   "venue_admin_anonymous": "Anonymous",
   "venue_admin_no_event": "بدون حدث",
-  "tab_door": "طاقم البار",
+  "tab_door": "الطاقم (القديم)",
   "tab_promoters": "Promoters",
   "city.buy_tickets": "Buy Tickets",
   "city.buy_tickets_desc": "Public catalog of available tickets",
@@ -1892,20 +1891,12 @@
   },
   "door_tab": {
     "title": "Door Employees",
-    "name_placeholder": "Name",
-    "email_placeholder": "Email",
-    "password_placeholder": "Password",
-    "add": "Add",
     "loading": "Loading...",
     "active_status": "Active (Can Scan)",
     "revoked_status": "Revoked",
     "revoke_access": "Revoke Access",
-    "reactivate": "Reactivate",
     "empty": "No employees registered.",
-    "error_add": "Error adding employee. Please try again.",
-    "error_toggle": "Error updating employee. Please try again.",
-    "employees_section_title": "حسابات طاقم البار",
-    "employees_section_desc": "اختياري: قم بإنشاء حسابات بالبريد الإلكتروني وكلمة المرور لموظفيك إذا كنت تفضل تدقيق الوصول الاسمي."
+    "error_toggle": "Error updating employee. Please try again."
   },
   "venue_config": {
     "save_success": "Configuration saved successfully.",
@@ -2631,7 +2622,7 @@
   "business_mod_drinks_tagline": "Eliminate bar queues and paper token fraud",
   "business_mod_drinks_feat1": "Admission-included drinks redeemed with a single screen tap at the bar.",
   "business_mod_drinks_feat2": "Digital cocktail menu and advance pre-sales for bottles and mixed drinks.",
-  "business_mod_drinks_feat3": "Ultra-fast bartender scanner built for smartphones, tablets, or existing POS.",
+  "business_mod_drinks_feat3": "تُقرأ المشروبات في البار عبر TCS Gate على أي هاتف.",
   "business_mod_drinks_custom": "Tailor premium spirit upgrades and brand supplements directly from your stock.",
   "business_mod_door_title": "Door Access & Turnstile Control",
   "business_mod_door_tagline": "Scan under 0.4s without purchasing proprietary hardware",
@@ -3040,45 +3031,16 @@
   "landing_clubs_cta_rrpp": "أنا مروّج",
   "map_rrpp_party": "حفلة مروّج · الدخول عبر المروّج",
   "staff_invite": {
-    "title": "إضافة موظفين",
-    "desc": "أنشئ رمز QR ليدخل فريقك بالاسم فقط، دون بريد إلكتروني أو كلمة مرور. صالح لمدة 24 ساعة ولعدة أشخاص.",
     "scope_door": "الباب (التذاكر)",
     "scope_bar": "البار (المشروبات)",
-    "create": "إنشاء رمز QR",
-    "scan_hint": "يمسحونه بكاميرا الهاتف أو من التطبيق، في «أعمل في مكان».",
-    "nfc_hint": "من تطبيق أندرويد يمكنك أيضًا تقريب هاتفك من هاتف الموظف (NFC).",
-    "copy": "نسخ الرابط",
-    "copied": "تم نسخ الرابط",
-    "whatsapp": "إرسال عبر واتساب",
-    "whatsapp_text": "انضم إلى فريق {{venue}} على Blow Nights:",
-    "expires": "ينتهي: {{time}}",
-    "uses": "انضموا: {{count}}",
-    "revoke": "إيقاف",
-    "revoked": "تم إيقاف الدعوة",
-    "live_title": "الدعوات النشطة",
-    "error": "تعذر إنشاء الدعوة.",
     "joined_by_invite": "انضم بدعوة"
   },
   "staff_join": {
-    "title": "انضم إلى الفريق",
-    "subtitle": "فريق {{venue}}",
-    "scopes": "ستتمكن من مسح:",
-    "name_label": "اسمك",
-    "name_placeholder": "مثال: لاورا",
-    "cta": "دخول",
-    "session_note": "إذا كانت هناك جلسة مفتوحة على هذا الجهاز، فسيتم إغلاقها.",
-    "invalid": "هذه الدعوة غير صالحة أو انتهت صلاحيتها. اطلب دعوة جديدة من المكان.",
-    "failed": "تعذّر الإكمال. حاول مرة أخرى بعد قليل.",
-    "loading": "جارٍ التحقق من الدعوة…"
+    "failed": "تعذّر الإكمال. حاول مرة أخرى بعد قليل."
   },
   "staff_home": {
-    "title": "فريق {{venue}}",
-    "bar": "البار",
-    "bar_desc": "صرف المشروبات",
-    "logout": "تسجيل الخروج",
-    "not_staff": "هذه الشاشة مخصصة لموظفي المكان. اطلب من المكان رمز QR للدخول."
+    "logout": "تسجيل الخروج"
   },
-  "venue_admin_scan_drinks": "مسح المشروبات",
   "reference_venue": {
     "badge": "نقطة مرجعية",
     "not_associated": "هذا المكان غير مرتبط بـ Blow Nights بعد",
@@ -3131,9 +3093,10 @@
   },
   "dynamic_qr_unavailable": "افتح التذكرة وأنت متصل بالإنترنت لترى رمز QR.",
   "door_camera_needed_app": "التحقق يحتاج إلى الكاميرا: اسمح بها في إعدادات التطبيق. يُقبل فقط رمز QR المتغير على هاتف العميل.",
-  "door_moved_title": "الباب الآن عبر TCS Gate",
-  "door_moved_text": "لم يعد Blow Nights يتحقق من التذاكر. اطلب من المنظّم رابط الباب الخاص بـ TCS Gate.",
   "tcs_gate": {
     "event_no_door": "هذه الفعالية لا تستخدم TCS Gate: لا يمكن التحقق من تذاكرها عند الباب."
-  }
+  },
+  "bar_moved_title": "البار الآن عبر TCS Gate",
+  "bar_moved_text": "لم يعد Blow Nights يقرأ المشروبات. اطلب من المكان رابط البار الخاص بـ TCS Gate.",
+  "bar_moved_accounts": "تُقرأ التذاكر والمشروبات عبر TCS Gate. هذه حسابات الطاقم التي كانت لديك: يمكنك إزالتها."
 }

@@ -161,8 +161,7 @@
     "city_change": "Stadt ändern",
     "my_plans": "Meine Schüttelfrost",
     "my_tickets": "Meine Einträge",
-    "my_chats": "Meine Chats",
-    "staff_scanners": "Scanner des Lokals"
+    "my_chats": "Meine Chats"
   },
   "chat": {
     "title": "Deine Chats",
@@ -1868,7 +1867,7 @@
   "venue_admin_stat_revenue": "Revenue",
   "venue_admin_anonymous": "Anonymous",
   "venue_admin_no_event": "Ohne Event",
-  "tab_door": "Barpersonal",
+  "tab_door": "Personal (alt)",
   "tab_promoters": "Promoters",
   "city.buy_tickets": "Buy Tickets",
   "city.buy_tickets_desc": "Public catalog of available tickets",
@@ -1925,20 +1924,12 @@
   },
   "door_tab": {
     "title": "Door Employees",
-    "name_placeholder": "Name",
-    "email_placeholder": "Email",
-    "password_placeholder": "Password",
-    "add": "Add",
     "loading": "Loading...",
     "active_status": "Active (Can Scan)",
     "revoked_status": "Revoked",
     "revoke_access": "Revoke Access",
-    "reactivate": "Reactivate",
     "empty": "No employees registered.",
-    "error_add": "Error adding employee. Please try again.",
-    "error_toggle": "Error updating employee. Please try again.",
-    "employees_section_title": "Konten des Barpersonals",
-    "employees_section_desc": "Optional: Erstellen Sie Konten mit E-Mail-Adresse und Passwort für Ihre Mitarbeiter, wenn Sie eine nominale Zugriffsprüfung bevorzugen."
+    "error_toggle": "Error updating employee. Please try again."
   },
   "venue_config": {
     "save_success": "Configuration saved successfully.",
@@ -2664,7 +2655,7 @@
   "business_mod_drinks_tagline": "Eliminate bar queues and paper token fraud",
   "business_mod_drinks_feat1": "Admission-included drinks redeemed with a single screen tap at the bar.",
   "business_mod_drinks_feat2": "Digital cocktail menu and advance pre-sales for bottles and mixed drinks.",
-  "business_mod_drinks_feat3": "Ultra-fast bartender scanner built for smartphones, tablets, or existing POS.",
+  "business_mod_drinks_feat3": "Getränke werden an der Bar mit TCS Gate gelesen, auf jedem Handy.",
   "business_mod_drinks_custom": "Tailor premium spirit upgrades and brand supplements directly from your stock.",
   "business_mod_door_title": "Door Access & Turnstile Control",
   "business_mod_door_tagline": "Scan under 0.4s without purchasing proprietary hardware",
@@ -3073,45 +3064,16 @@
   "landing_clubs_cta_rrpp": "Ich bin Promoter",
   "map_rrpp_party": "Promoter-Party · Eintritt über den Promoter",
   "staff_invite": {
-    "title": "Personal hinzufügen",
-    "desc": "Erstelle einen QR-Code, mit dem dein Team nur mit seinem Namen reinkommt, ohne E-Mail oder Passwort. 24 Stunden gültig, für mehrere Personen.",
     "scope_door": "Tür (Tickets)",
     "scope_bar": "Bar (Getränke)",
-    "create": "QR erstellen",
-    "scan_hint": "Mit der Handykamera scannen oder in der App unter „Ich arbeite in einem Lokal“.",
-    "nfc_hint": "In der Android-App kannst du dein Handy auch an das des Mitarbeiters halten (NFC).",
-    "copy": "Link kopieren",
-    "copied": "Link kopiert",
-    "whatsapp": "Per WhatsApp senden",
-    "whatsapp_text": "Komm ins Team von {{venue}} auf Blow Nights:",
-    "expires": "Läuft ab: {{time}}",
-    "uses": "Beigetreten: {{count}}",
-    "revoke": "Deaktivieren",
-    "revoked": "Einladung deaktiviert",
-    "live_title": "Aktive Einladungen",
-    "error": "Die Einladung konnte nicht erstellt werden.",
     "joined_by_invite": "Per Einladung beigetreten"
   },
   "staff_join": {
-    "title": "Tritt dem Team bei",
-    "subtitle": "Personal von {{venue}}",
-    "scopes": "Du kannst scannen:",
-    "name_label": "Dein Name",
-    "name_placeholder": "z. B. Laura",
-    "cta": "Los geht's",
-    "session_note": "Ist auf diesem Gerät jemand angemeldet, wird er abgemeldet.",
-    "invalid": "Diese Einladung ist ungültig oder abgelaufen. Bitte das Lokal um eine neue.",
-    "failed": "Das hat nicht geklappt. Versuche es gleich noch einmal.",
-    "loading": "Einladung wird geprüft…"
+    "failed": "Das hat nicht geklappt. Versuche es gleich noch einmal."
   },
   "staff_home": {
-    "title": "Personal von {{venue}}",
-    "bar": "Bar",
-    "bar_desc": "Getränke einlösen",
-    "logout": "Abmelden",
-    "not_staff": "Dieser Bildschirm ist für das Personal eines Lokals. Bitte das Lokal um einen Zugangs-QR."
+    "logout": "Abmelden"
   },
-  "venue_admin_scan_drinks": "Getränke scannen",
   "reference_venue": {
     "badge": "Referenzpunkt",
     "not_associated": "Dieses Lokal ist noch nicht mit Blow Nights verbunden",
@@ -3164,9 +3126,10 @@
   },
   "dynamic_qr_unavailable": "Öffne das Ticket mit Internetverbindung, um den QR-Code zu sehen.",
   "door_camera_needed_app": "Zum Prüfen wird die Kamera gebraucht: erlaube sie in den App-Einstellungen. Gültig ist nur der dynamische QR-Code auf dem Handy des Gastes.",
-  "door_moved_title": "Der Einlass läuft jetzt über TCS Gate",
-  "door_moved_text": "Blow Nights prüft keine Tickets mehr. Bitte den Veranstalter um den Einlass-Link von TCS Gate.",
   "tcs_gate": {
     "event_no_door": "Dieses Event nutzt TCS Gate nicht: Seine Tickets können am Einlass nicht geprüft werden."
-  }
+  },
+  "bar_moved_title": "Die Bar läuft jetzt über TCS Gate",
+  "bar_moved_text": "Blow Nights liest keine Getränke mehr. Bitte die Location um den Bar-Link von TCS Gate.",
+  "bar_moved_accounts": "Tickets und Getränke werden mit TCS Gate gelesen. Das sind deine bisherigen Personalkonten: Du kannst sie entfernen."
 }

@@ -418,7 +418,7 @@ class _BusinessLandingScreenState extends State<BusinessLandingScreen> {
         feats: [
           context.t('business_mod_drinks_feat1', fallback: 'Consumiciones incluidas en entrada canjeables con 1 toque en barra.'),
           context.t('business_mod_drinks_feat2', fallback: 'Carta digital y venta anticipada de botellas y copas con descuento.'),
-          context.t('business_mod_drinks_feat3', fallback: 'Scanner de barman ultra-rápido para móviles, tablets o TPV existente.'),
+          context.t('business_mod_drinks_feat3', fallback: 'Las copas se leen en la barra con TCS Gate, en cualquier móvil.'),
         ],
         note: Text.rich(TextSpan(style: tw(12, color: Tw.inkSoft), children: [
           TextSpan(text: 'Custom Mode: ', style: tw(12, weight: bold, color: const Color(0xFFFCD34D))),

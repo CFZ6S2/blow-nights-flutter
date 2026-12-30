@@ -33,8 +33,8 @@ class RootGate extends StatelessWidget {
     if (auth.loading) return const SplashScreen();
     if (auth.user == null && !shell.landingDismissed) return LandingScreen(onEnter: shell.dismissLanding);
     if (needsProfileSetup(auth)) return const SetupProfileScreen();
-    // Venue staff (invite or door account) open the app straight into their scanners.
-    if (auth.role == 'door' && auth.claims?['venueId'] is String) return const StaffHomeScreen();
+    // Old venue staff accounts: TCS Gate reads the tickets and drinks now.
+    if (auth.role == 'door' && auth.claims?['venueId'] is String) return const StaffMovedScreen();
     return const MainShell();
   }
 }
