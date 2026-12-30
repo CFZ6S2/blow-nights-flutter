@@ -3187,5 +3187,14 @@
     "document_hint_photo": "Fotografie cu CUI-ul, autorizația de funcționare sau un document care te leagă de local. Max. 10 MB. Doar echipa Blow Nights o vede."
   },
   "dynamic_qr_unavailable": "Deschide biletul cu conexiune la internet ca să vezi codul QR.",
-  "door_camera_needed_app": "Pentru validare e nevoie de cameră: permite-o în setările aplicației. Este valabil doar codul QR dinamic de pe telefonul clientului."
+  "door_camera_needed_app": "Pentru validare e nevoie de cameră: permite-o în setările aplicației. Este valabil doar codul QR dinamic de pe telefonul clientului.",
+  "rrpp_event_capacity": "Capacitatea legală a locului",
+  "rrpp_event_guests": "Persoane așteptate",
+  "rrpp_event_capacity_hint": "TCS Gate se ocupă de intrare și se oprește la acest număr.",
+  "rrpp_event_code": "Codul localului (dacă are responsabil)",
+  "rrpp_event_code_hint": "Îl generează cine administrează localul, în panoul TCS Gate.",
+  "rrpp_door_desc_tcs": "Linkul de portar TCS Gate. Trimite-l celui care scanează la intrare: se deschide pe orice telefon, fără cont.",
+  "rrpp_pass_pending": "În așteptare",
+  "rrpp_issue_refused": "Nu mai e loc pentru: {{names}}. QR-urile lor au revenit în sold.",
+  "rrpp_issue_pending": "TCS Gate nu a răspuns pentru: {{names}}. Apasă Retrimite la fiecare peste un minut."
 }

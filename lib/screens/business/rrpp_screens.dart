@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart' hide AuthProvider;
 import 'package:flutter/material.dart';
@@ -9,6 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../i18n/i18n.dart';
 import '../../navigation.dart';
 import '../../providers/auth_provider.dart';
+import '../../providers/platform_settings.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/address_autocomplete.dart';
 import '../../widgets/admin_ui.dart';
@@ -20,6 +23,16 @@ import '../../widgets/common.dart';
 // Pack sizes createRRPPQRPackageCheckout accepts, at 0,50 € each.
 const _packs = [25, 50, 100, 250];
 const _otherCity = '__other__';
+
+/// What createRRPPParty needs when TCS Gate runs the door (moduleTcsGate): the exact hour, how many people, the place and,
+/// if the venue has someone in charge there, their code.
+Map<String, dynamic> rrppTcsFields({required DateTime startsAt, required int capacity, String linkCode = '', String? placeId, String? country}) => {
+      'startsAt': startsAt.toUtc().toIso8601String(),
+      'capacity': capacity,
+      if (linkCode.trim().isNotEmpty) 'linkCode': linkCode.trim(),
+      'placeId': ?placeId,
+      'country': ?country,
+    };
 
 String rrppDoorUrl(String venueId, String eventId, String token) =>
     '$webBase/door?venue=${Uri.encodeComponent(venueId)}&event=${Uri.encodeComponent(eventId)}&token=${Uri.encodeComponent(token)}';
@@ -464,14 +477,17 @@ class _NewEventFormState extends State<_NewEventForm> {
   bool _inApp = false;
   List<Map<String, dynamic>> _venues = [];
   String _venueId = '';
-  ({double lat, double lng})? _coords;
+  ({double lat, double lng, String? placeId, String? country})? _coords;
+  final _capacity = TextEditingController();
+  final _linkCode = TextEditingController();
+  ({String key, String id}) _attempt = (key: '', id: '');
   bool _saving = false;
 
   I18n get _i18n => context.read<I18n>();
 
   @override
   void dispose() {
-    for (final c in [_title, _search, _place, _address]) {
+    for (final c in [_title, _search, _place, _address, _capacity, _linkCode]) {
       c.dispose();
     }
     super.dispose();
@@ -495,15 +511,31 @@ class _NewEventFormState extends State<_NewEventForm> {
     if (_title.text.trim().isEmpty || _date == null) return;
     if (_inApp && _venueId.isEmpty) return widget.onError(_i18n.t('rrpp_event_pick_venue', fallback: 'Elige el local de la app.'));
     if (!_inApp && (_coords == null || _place.text.trim().isEmpty)) return widget.onError(_i18n.t('rrpp_event_pick_address', fallback: 'Elige la dirección de la lista.'));
+    final onTcs = context.read<PlatformSettings>().flag('moduleTcsGate');
+    final capacity = int.tryParse(_capacity.text.trim()) ?? 0;
+    if (onTcs && _time == null) return widget.onError(_i18n.t('rrpp_event_time', fallback: 'Hora'));
+    if (onTcs && capacity < 1) return widget.onError(_capacityLabel(context));
     setState(() => _saving = true);
     try {
       final d = _date!;
-      final res = await callFn('createRRPPParty', {
+      final data = <String, dynamic>{
         'eventName': _title.text.trim(),
         'eventDate': '${d.year}-${_two(d.month)}-${_two(d.day)}',
         if (_time != null) 'eventTime': '${_two(_time!.hour)}:${_two(_time!.minute)}',
         if (_inApp) 'venueId': _venueId else ...{'venueName': _place.text.trim(), 'address': _address.text.trim(), 'lat': _coords!.lat, 'lng': _coords!.lng},
-      });
+        if (onTcs)
+          ...rrppTcsFields(
+            startsAt: DateTime(d.year, d.month, d.day, _time!.hour, _time!.minute),
+            capacity: capacity,
+            linkCode: _linkCode.text,
+            placeId: _inApp ? null : _coords!.placeId,
+            country: _inApp ? null : _coords!.country,
+          ),
+      };
+      // The same data again (lost answer) is the same attempt: the server returns the same party.
+      final key = jsonEncode(data);
+      if (_attempt.key != key) _attempt = (key: key, id: uuidV4());
+      final res = await callFn('createRRPPParty', {...data, if (onTcs) 'requestId': _attempt.id});
       widget.onCreated(
         '${res['eventId']}',
         res['matchedVenue'] == true
@@ -517,8 +549,14 @@ class _NewEventFormState extends State<_NewEventForm> {
     }
   }
 
+  // Outside the app the party declares the place's legal capacity; at a venue of the app, only its own guests.
+  String _capacityLabel(BuildContext context) => _inApp
+      ? _i18n.t('rrpp_event_guests', fallback: 'Gente que esperas')
+      : _i18n.t('rrpp_event_capacity', fallback: 'Aforo legal del sitio');
+
   @override
   Widget build(BuildContext context) {
+    final onTcs = context.watch<PlatformSettings>().flag('moduleTcsGate');
     final q = _search.text.trim().toLowerCase();
     final matches = q.isEmpty ? const <Map<String, dynamic>>[] : _venues.where((v) => '${v['name']}'.toLowerCase().contains(q)).take(8).toList();
     return Container(
@@ -589,11 +627,21 @@ class _NewEventFormState extends State<_NewEventForm> {
           AddressAutocomplete(
             controller: _address,
             placeholder: context.t('rrpp_event_address', fallback: 'Dirección'),
-            onSelect: (r) => setState(() => _coords = (lat: r.lat, lng: r.lng)),
+            onSelect: (r) => setState(() => _coords = (lat: r.lat, lng: r.lng, placeId: r.placeId, country: r.country)),
           ),
           const SizedBox(height: 6),
           Text(context.t('rrpp_event_radar', fallback: 'Saldrá en el radar como fiesta RRPP hasta el día siguiente, con el aviso de que la entrada se consigue contigo.'),
               style: tw(11, color: Tw.inkDim)),
+        ],
+        if (onTcs) ...[
+          const SizedBox(height: 10),
+          TextField(controller: _capacity, keyboardType: TextInputType.number, style: tw(14), decoration: _field(_capacityLabel(context))),
+          const SizedBox(height: 4),
+          Text(context.t('rrpp_event_capacity_hint', fallback: 'TCS Gate lleva la puerta y no deja pasar de este número.'), style: tw(11, color: Tw.inkDim)),
+          const SizedBox(height: 8),
+          TextField(controller: _linkCode, style: tw(14), decoration: _field(context.t('rrpp_event_code', fallback: 'Código del local (si tiene responsable)'))),
+          const SizedBox(height: 4),
+          Text(context.t('rrpp_event_code_hint', fallback: 'Lo saca quien gestiona el local, en su panel de TCS Gate.'), style: tw(11, color: Tw.inkDim)),
         ],
         const SizedBox(height: 12),
         AdminButton(
@@ -647,6 +695,14 @@ class _EventDetailState extends State<_EventDetail> {
         _issued = [for (final t in (res['tickets'] as List? ?? const [])) Map<String, dynamic>.from(t as Map)];
         _names.clear();
       });
+      String names(String k) => (res[k] as List? ?? const []).join(', ');
+      widget.onError([
+        if (names('refused').isNotEmpty)
+          _i18n.t('rrpp_issue_refused', fallback: 'No caben: {{names}}. Te hemos devuelto sus QR.', params: {'names': names('refused')}),
+        if (names('pending').isNotEmpty)
+          _i18n.t('rrpp_issue_pending',
+              fallback: 'TCS Gate no ha contestado para: {{names}}. Pulsa Reenviar en cada uno dentro de un minuto.', params: {'names': names('pending')}),
+      ].join(' '));
       await widget.onIssued();
     } catch (e) {
       widget.onError(errorMessage(e, _i18n.t('rrpp_issue_error', fallback: 'No se pudieron emitir los pases.')));
@@ -659,6 +715,7 @@ class _EventDetailState extends State<_EventDetail> {
     try {
       final res = await callFn('resendRRPPPass', {'ticketId': p['ticketId']});
       _whatsapp(_passText('${p['clientName']}', '$webBase${res['passPath']}'));
+      if (p['status'] == 'pending_gate') await widget.onIssued();
     } catch (e) {
       widget.onError(errorMessage(e, _i18n.t('rrpp_issue_error', fallback: 'No se pudieron emitir los pases.')));
     }
@@ -674,12 +731,16 @@ class _EventDetailState extends State<_EventDetail> {
   @override
   Widget build(BuildContext context) {
     final e = widget.event;
-    final door = rrppDoorUrl('${e['venueId']}', '${e['eventId']}', '${e['doorToken']}');
+    final tcsLink = e['doorLink'] as String?; // TCS Gate's, when it runs the door
+    final door = tcsLink ?? rrppDoorUrl('${e['venueId']}', '${e['eventId']}', '${e['doorToken']}');
     return Column(children: [
       _box(Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(context.t('rrpp_door_title', fallback: 'Enlace de puerta'), style: tw(15, weight: bold)),
         const SizedBox(height: 4),
-        Text(context.t('rrpp_door_desc', fallback: 'Pásaselo a quien escanee en la puerta: no necesita cuenta. Si tiene cuenta, puede guardarlo y escanear desde la app.'),
+        Text(
+            tcsLink != null
+                ? context.t('rrpp_door_desc_tcs', fallback: 'El enlace de portero de TCS Gate. Pásaselo a quien escanee en la puerta: se abre en cualquier móvil, sin cuenta.')
+                : context.t('rrpp_door_desc', fallback: 'Pásaselo a quien escanee en la puerta: no necesita cuenta. Si tiene cuenta, puede guardarlo y escanear desde la app.'),
             style: tw(12, color: Tw.inkSoft)),
         const SizedBox(height: 12),
         Center(
@@ -748,10 +809,14 @@ class _EventDetailState extends State<_EventDetail> {
               child: Row(children: [
                 Expanded(child: Text('${p['clientName'] ?? ''}', overflow: TextOverflow.ellipsis, style: tw(13, weight: bold))),
                 AdminBadge(
-                  p['status'] == 'used' ? context.t('rrpp_pass_used', fallback: 'Ha entrado') : context.t('rrpp_pass_valid', fallback: 'Válido'),
+                  p['status'] == 'used'
+                      ? context.t('rrpp_pass_used', fallback: 'Ha entrado')
+                      : p['status'] == 'pending_gate'
+                      ? context.t('rrpp_pass_pending', fallback: 'Pendiente')
+                      : context.t('rrpp_pass_valid', fallback: 'Válido'),
                   color: p['status'] == 'used' ? const Color(0xFFD8B4FE) : const Color(0xFF6EE7B7),
                 ),
-                if (p['status'] == 'valid')
+                if (p['status'] == 'valid' || p['status'] == 'pending_gate')
                   TextButton(onPressed: () => _resend(p), child: Text(context.t('rrpp_pass_resend', fallback: 'Reenviar'), style: tw(11, weight: bold, color: Tw.live))),
               ]),
             ),

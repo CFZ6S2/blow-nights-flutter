@@ -3190,5 +3190,14 @@
     "document_hint_photo": "Foto della partita IVA, della licenza d'esercizio o di un documento che ti collega al locale. Max 10 MB. La vede solo il team di Blow Nights."
   },
   "dynamic_qr_unavailable": "Apri il biglietto con la connessione attiva per vedere il QR.",
-  "door_camera_needed_app": "Per convalidare serve la fotocamera: consentila nelle impostazioni dell'app. Vale solo il QR dinamico sul telefono del cliente."
+  "door_camera_needed_app": "Per convalidare serve la fotocamera: consentila nelle impostazioni dell'app. Vale solo il QR dinamico sul telefono del cliente.",
+  "rrpp_event_capacity": "Capienza legale del posto",
+  "rrpp_event_guests": "Persone previste",
+  "rrpp_event_capacity_hint": "TCS Gate gestisce la porta e si ferma a questo numero.",
+  "rrpp_event_code": "Codice del locale (se ha un responsabile)",
+  "rrpp_event_code_hint": "Lo genera chi gestisce il locale, nel suo pannello TCS Gate.",
+  "rrpp_door_desc_tcs": "Il link porta di TCS Gate. Invialo a chi scansiona alla porta: si apre su qualsiasi telefono, senza account.",
+  "rrpp_pass_pending": "In attesa",
+  "rrpp_issue_refused": "Non c'è posto per: {{names}}. I loro QR sono tornati nel tuo saldo.",
+  "rrpp_issue_pending": "TCS Gate non ha risposto per: {{names}}. Premi Reinvia su ciascuno tra un minuto."
 }
