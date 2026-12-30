@@ -497,7 +497,10 @@ class _VenueEventsTabState extends State<VenueEventsTab> {
         const SizedBox(height: 12),
         Divider(height: 1, color: Tw.lineSoft),
         const SizedBox(height: 12),
-        _MagicLink(venueId: _venueId, eventId: id, onCopy: _copy),
+        // The app only creates events without TCS Gate (the web links those), so nobody reads their tickets at a door.
+        if (e['accessMode'] != 'tcs_gate')
+          Text(context.t('tcs_gate.event_no_door', fallback: 'Este evento no usa TCS Gate: sus entradas no se pueden validar en la puerta.'),
+              style: tw(11, color: Tw.sun)),
         const SizedBox(height: 8),
         _linkRow(
           context.t('events_tab.buy_link'),
@@ -539,41 +542,6 @@ Widget _linkRow(String label, String path, Color labelColor, Color buttonColor, 
         ),
       ]),
     );
-
-class _MagicLink extends StatefulWidget {
-  final String venueId, eventId;
-  final Future<void> Function(String text, String toastKey) onCopy;
-  const _MagicLink({required this.venueId, required this.eventId, required this.onCopy});
-
-  @override
-  State<_MagicLink> createState() => _MagicLinkState();
-}
-
-class _MagicLinkState extends State<_MagicLink> {
-  String? _token;
-
-  @override
-  void initState() {
-    super.initState();
-    FirebaseFirestore.instance.doc('venues/${widget.venueId}/events/${widget.eventId}/private/secrets').get().then((s) {
-      if (s.exists && mounted) setState(() => _token = s.data()?['door_access_token'] as String?);
-    }).catchError((_) {});
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final token = _token;
-    if (token == null) return Text(context.t('events_tab.loading_link'), style: tw(10, color: Tw.inkDim));
-    return _linkRow(
-      context.t('events_tab.door_magic_link'),
-      '/door/${widget.venueId}/${widget.eventId}?token=${token.length > 8 ? token.substring(0, 8) : token}...',
-      Tw.sun,
-      Tw.party,
-      Icons.content_copy,
-      () => widget.onCopy('$webBase/door?venue=${widget.venueId}&event=${widget.eventId}&token=$token', 'events_tab.link_copied'),
-    );
-  }
-}
 
 class _EventPromoters extends StatefulWidget {
   final String venueId, eventId;

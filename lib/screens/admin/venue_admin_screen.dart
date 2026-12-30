@@ -287,7 +287,7 @@ class _VenueAdminScreenState extends State<VenueAdminScreen> {
       ('config', context.t('tab_config'), Icons.tune),
       ('catalog', context.t('tab_catalog'), Icons.menu_book),
       ('events', context.t('tab_venue_events'), Icons.event),
-      ('door', context.t('tab_door'), Icons.door_front_door),
+      ('door', context.t('tab_door'), Icons.badge),
       ('promoters', context.t('tab_promoters'), Icons.groups),
       ('tickets', context.t('tab_ticketing'), Icons.confirmation_number),
       ('promos', context.t('tab_promos'), Icons.campaign),
@@ -383,8 +383,6 @@ class _VenueAdminScreenState extends State<VenueAdminScreen> {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(border: Border(top: BorderSide(color: Tw.lineSoft))),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              if (v?['subscriptionTier'] == 'ticketing' || canBypass)
-                item(context.t('venue_admin_scan'), Icons.qr_code_scanner, false, () => openRoute(context, AppRoute.scanner), color: Tw.sun),
               if (v?['id'] is String && context.watch<PlatformSettings>().flag('moduleCashless'))
                 item(context.t('venue_admin_scan_drinks', fallback: 'Escanear consumiciones'), Icons.local_bar, false,
                     () => openRoute(context, AppRoute.barScanner, args: {'venue': v!['id'] as String}), color: Tw.live),

@@ -22,7 +22,7 @@ String _time(int ms) {
   return '${two(d.day)}/${two(d.month)} ${two(d.hour)}:${two(d.minute)}';
 }
 
-/// Port of components/venue-admin/StaffInvitePanel.tsx ("Add staff"): a 24 h invite for door and/or bar, shown as a
+/// Port of components/venue-admin/StaffInvitePanel.tsx ("Add staff"): a 24 h invite for the bar, shown as a
 /// QR and shared as a link; on Android this phone also hands it over by NFC while it's on screen
 /// (services/nfc_pass.dart), so the employee taps phones in "I work at a venue".
 class StaffInvitePanel extends StatefulWidget {
@@ -35,7 +35,6 @@ class StaffInvitePanel extends StatefulWidget {
 }
 
 class _StaffInvitePanelState extends State<StaffInvitePanel> {
-  final _scopes = {'door': true, 'bar': true};
   bool _creating = false;
   Map<String, dynamic>? _invite;
   List<Map<String, dynamic>> _live = [];
@@ -61,6 +60,7 @@ class _StaffInvitePanelState extends State<StaffInvitePanel> {
     super.dispose();
   }
 
+  // 'door' only comes in invites made before the door moved to TCS Gate.
   String _label(String s) => s == 'door'
       ? context.t('staff_invite.scope_door', fallback: 'Puerta (entradas)')
       : context.t('staff_invite.scope_bar', fallback: 'Barra (consumiciones)');
@@ -85,14 +85,9 @@ class _StaffInvitePanelState extends State<StaffInvitePanel> {
   }
 
   Future<void> _create() async {
-    final picked = [for (final e in _scopes.entries) if (e.value) e.key];
-    if (picked.isEmpty) {
-      showToast(context, context.t('staff_invite.pick_scope', fallback: 'Elige puerta, barra o las dos.'), error: true);
-      return;
-    }
     setState(() => _creating = true);
     try {
-      final res = await callFn('createStaffInvite', {'venueId': widget.venueId, 'scopes': picked});
+      final res = await callFn('createStaffInvite', {'venueId': widget.venueId, 'scopes': const ['bar']});
       if (res['url'] is String) _setInvite(res);
       _loadLive();
     } catch (e) {
@@ -132,17 +127,6 @@ class _StaffInvitePanelState extends State<StaffInvitePanel> {
         Text(context.t('staff_invite.desc'), style: tw(12, color: Tw.inkSoft)),
         const SizedBox(height: 16),
         Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-          for (final s in const ['door', 'bar'])
-            FilterChip(
-              selected: _scopes[s]!,
-              onSelected: (on) => setState(() => _scopes[s] = on),
-              avatar: Icon(s == 'door' ? Icons.qr_code_scanner : Icons.local_bar, size: 16, color: _scopes[s]! ? Tw.sun : Tw.inkSoft),
-              label: Text(_label(s), style: tw(13, weight: bold, color: _scopes[s]! ? Tw.white : Tw.inkSoft)),
-              backgroundColor: _row,
-              selectedColor: Tw.party.withValues(alpha: 0.2),
-              side: BorderSide(color: _scopes[s]! ? Tw.party : _rowBorder),
-              showCheckmark: false,
-            ),
           AdminButton(label: context.t('staff_invite.create', fallback: 'Generar QR'), loading: _creating, onTap: _create),
         ]),
         if (invite != null) ...[
