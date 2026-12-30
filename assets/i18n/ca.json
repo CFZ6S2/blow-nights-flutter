@@ -125,8 +125,7 @@
     "city_change": "Canviar de ciutat",
     "my_plans": "Els meus Chills",
     "my_tickets": "Les meves entrades",
-    "my_chats": "Els meus xats",
-    "staff_scanners": "Escàners del local"
+    "my_chats": "Els meus xats"
   },
   "chat": {
     "title": "Els Teus Xats",
@@ -1789,7 +1788,7 @@
   "venue_admin_stat_revenue": "Revenue",
   "venue_admin_anonymous": "Anonymous",
   "venue_admin_no_event": "Sense event",
-  "tab_door": "Personal de barra",
+  "tab_door": "Personal (antic)",
   "tab_promoters": "Promoters",
   "entradas": {
     "back_home": "Home",
@@ -1889,20 +1888,12 @@
   },
   "door_tab": {
     "title": "Door Employees",
-    "name_placeholder": "Name",
-    "email_placeholder": "Email",
-    "password_placeholder": "Password",
-    "add": "Add",
     "loading": "Loading...",
     "active_status": "Active (Can Scan)",
     "revoked_status": "Revoked",
     "revoke_access": "Revoke Access",
-    "reactivate": "Reactivate",
     "empty": "No employees registered.",
-    "error_add": "Error adding employee. Please try again.",
-    "error_toggle": "Error updating employee. Please try again.",
-    "employees_section_title": "Comptes del personal de barra",
-    "employees_section_desc": "Opcional: Crea comptes amb correu electrònic i contrasenya per als teus empleats si prefereixes auditoria nominal d'accessos."
+    "error_toggle": "Error updating employee. Please try again."
   },
   "venue_config": {
     "save_success": "Configuration saved successfully.",
@@ -2628,7 +2619,7 @@
   "business_mod_drinks_tagline": "Elimina colas en barra y fraudes con vales de papel",
   "business_mod_drinks_feat1": "Consumiciones incluidas en entrada canjeables con 1 toque en barra.",
   "business_mod_drinks_feat2": "Carta digital y venta anticipada de botellas y copas con descuento.",
-  "business_mod_drinks_feat3": "Scanner de barman ultra-rápido para móviles, tablets o TPV existente.",
+  "business_mod_drinks_feat3": "Les copes es llegeixen a la barra amb TCS Gate, en qualsevol mòbil.",
   "business_mod_drinks_custom": "Personaliza suplementos de marcas premium según tu propio stock.",
   "business_mod_door_title": "Control de Accesos en Puerta",
   "business_mod_door_tagline": "Validación en menos de 0.4 segundos sin aparatos caros",
@@ -3037,45 +3028,16 @@
   "landing_clubs_cta_rrpp": "Sóc RRPP",
   "map_rrpp_party": "Festa RRPP · entrada amb el RRPP",
   "staff_invite": {
-    "title": "Afegir personal",
-    "desc": "Genera un QR perquè el teu equip entri només amb el seu nom, sense correu ni contrasenya. Val 24 hores i per a diverses persones.",
     "scope_door": "Porta (entrades)",
     "scope_bar": "Barra (consumicions)",
-    "create": "Generar QR",
-    "scan_hint": "Que l'escanegin amb la càmera del mòbil o des de l'app, a «Soc personal d'un local».",
-    "nfc_hint": "Des de l'app d'Android també pots apropar el teu mòbil al de l'empleat (NFC).",
-    "copy": "Copiar enllaç",
-    "copied": "Enllaç copiat",
-    "whatsapp": "Enviar per WhatsApp",
-    "whatsapp_text": "Uneix-te a l'equip de {{venue}} a Blow Nights:",
-    "expires": "Caduca: {{time}}",
-    "uses": "S'hi han unit: {{count}}",
-    "revoke": "Desactivar",
-    "revoked": "Invitació desactivada",
-    "live_title": "Invitacions actives",
-    "error": "No s'ha pogut generar la invitació.",
     "joined_by_invite": "Alta per invitació"
   },
   "staff_join": {
-    "title": "Uneix-te a l'equip",
-    "subtitle": "Personal de {{venue}}",
-    "scopes": "Podràs escanejar:",
-    "name_label": "El teu nom",
-    "name_placeholder": "Ex. Laura",
-    "cta": "Entrar",
-    "session_note": "Si hi ha una sessió oberta en aquest dispositiu, es tancarà.",
-    "invalid": "Aquesta invitació no és vàlida o ha caducat. Demana'n una altra al local.",
-    "failed": "No s'ha pogut completar. Torna-ho a provar d'aquí a un moment.",
-    "loading": "Comprovant la invitació…"
+    "failed": "No s'ha pogut completar. Torna-ho a provar d'aquí a un moment."
   },
   "staff_home": {
-    "title": "Personal de {{venue}}",
-    "bar": "Barra",
-    "bar_desc": "Bescanviar consumicions",
-    "logout": "Tancar sessió",
-    "not_staff": "Aquesta pantalla és per al personal d'un local. Demana al local un QR d'accés."
+    "logout": "Tancar sessió"
   },
-  "venue_admin_scan_drinks": "Escanejar consumicions",
   "reference_venue": {
     "badge": "Punt de referència",
     "not_associated": "Aquest local encara no està associat a Blow Nights",
@@ -3139,9 +3101,10 @@
   "rrpp_pass_pending": "Pendent",
   "rrpp_issue_refused": "No hi caben: {{names}}. T'hem tornat els seus QR.",
   "rrpp_issue_pending": "TCS Gate no ha contestat per a: {{names}}. Prem Reenviar a cadascun d'aquí a un minut.",
-  "door_moved_title": "La porta ara és TCS Gate",
-  "door_moved_text": "Blow Nights ja no valida entrades. Demana a l'organitzador l'enllaç de porter de TCS Gate.",
   "tcs_gate": {
     "event_no_door": "Aquest esdeveniment no fa servir TCS Gate: les seves entrades no es poden validar a la porta."
-  }
+  },
+  "bar_moved_title": "La barra ara és TCS Gate",
+  "bar_moved_text": "Blow Nights ja no llegeix copes. Demana al local l'enllaç de barra de TCS Gate.",
+  "bar_moved_accounts": "Les entrades i les copes es llegeixen amb TCS Gate. Aquests són els comptes de personal que ja tenies: els pots treure."
 }

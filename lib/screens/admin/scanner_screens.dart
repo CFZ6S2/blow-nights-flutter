@@ -1,36 +1,9 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../i18n/i18n.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
-
-/// feedbackValid / feedbackInvalid (web: 880Hz beep + 120ms vibration / 220Hz + double vibration).
-Future<void> scanFeedback(bool valid) async {
-  if (valid) {
-    await SystemSound.play(SystemSoundType.click);
-    await HapticFeedback.heavyImpact();
-  } else {
-    await SystemSound.play(SystemSoundType.alert);
-    await HapticFeedback.vibrate();
-    await Future.delayed(const Duration(milliseconds: 160));
-    await HapticFeedback.vibrate();
-  }
-}
-
-/// A phone tapped on the scanner that isn't showing a ticket (or a drink, at the bar).
-void nfcPassEmpty(BuildContext context, {bool drink = false}) {
-  if (!context.mounted) return;
-  unawaited(scanFeedback(false));
-  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-    content: Text(drink
-        ? context.t('nfc_pass.empty_drink', fallback: 'Ese móvil no está mostrando ninguna consumición. Que la abra y vuelva a acercarlo.')
-        : context.t('nfc_pass.empty_ticket', fallback: 'Ese móvil no está mostrando ninguna entrada. Que la abra y vuelva a acercarlo.')),
-  ));
-}
 
 /// Camera QR reader (jsQR loop equivalent). [onCode] fires once per detection while [paused] is false.
 class QrCamera extends StatefulWidget {

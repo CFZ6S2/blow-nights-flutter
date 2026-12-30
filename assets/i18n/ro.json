@@ -153,8 +153,7 @@
     "city_change": "Schimbă orașul",
     "my_plans": "Frisoanele mele",
     "my_tickets": "Intrările mele",
-    "my_chats": "Chaturile mele",
-    "staff_scanners": "Scanerele localului"
+    "my_chats": "Chaturile mele"
   },
   "chat": {
     "title": "Chat-urile Tale",
@@ -744,7 +743,7 @@
   "venue_admin_stat_revenue": "Venituri",
   "venue_admin_anonymous": "Anonim",
   "venue_admin_no_event": "Fără eveniment",
-  "tab_door": "Personal bar",
+  "tab_door": "Personal (vechi)",
   "tab_promoters": "Promotori",
   "venue_admin_requires_promo": "Necesită Tier Promo",
   "venue_admin_plan_ticketing_desc": "Organizarea de evenimente și vânzarea de bilete fac parte din planul Ticketing.",
@@ -1715,20 +1714,12 @@
   },
   "door_tab": {
     "title": "Angajați la Ușă",
-    "name_placeholder": "Nume",
-    "email_placeholder": "Email",
-    "password_placeholder": "Parolă",
-    "add": "Adaugă",
     "loading": "Se încarcă...",
     "active_status": "Activ (Poate Scana)",
     "revoked_status": "Revocat",
     "revoke_access": "Revocă Acces",
-    "reactivate": "Reactivează",
     "empty": "Nu există angajați înregistrați.",
-    "error_add": "Eroare la adăugarea angajatului. Încearcă din nou.",
-    "error_toggle": "Eroare la actualizarea angajatului. Încearcă din nou.",
-    "employees_section_title": "Conturile personalului de bar",
-    "employees_section_desc": "Opțional: creați conturi cu e-mail și parolă pentru angajații dvs. dacă preferați auditarea accesului nominal."
+    "error_toggle": "Eroare la actualizarea angajatului. Încearcă din nou."
   },
   "venue_config": {
     "save_success": "Configurație salvată cu succes.",
@@ -2628,7 +2619,7 @@
   "business_mod_drinks_tagline": "Eliminate bar queues and paper token fraud",
   "business_mod_drinks_feat1": "Admission-included drinks redeemed with a single screen tap at the bar.",
   "business_mod_drinks_feat2": "Digital cocktail menu and advance pre-sales for bottles and mixed drinks.",
-  "business_mod_drinks_feat3": "Ultra-fast bartender scanner built for smartphones, tablets, or existing POS.",
+  "business_mod_drinks_feat3": "Băuturile se citesc la bar cu TCS Gate, pe orice telefon.",
   "business_mod_drinks_custom": "Tailor premium spirit upgrades and brand supplements directly from your stock.",
   "business_mod_door_title": "Door Access & Turnstile Control",
   "business_mod_door_tagline": "Scan under 0.4s without purchasing proprietary hardware",
@@ -3037,45 +3028,16 @@
   "landing_clubs_cta_rrpp": "Sunt promotor",
   "map_rrpp_party": "Petrecere promotor · intrare prin promotor",
   "staff_invite": {
-    "title": "Adaugă personal",
-    "desc": "Generează un QR ca echipa ta să intre doar cu numele, fără email sau parolă. Valabil 24 de ore, pentru mai multe persoane.",
     "scope_door": "Intrare (bilete)",
     "scope_bar": "Bar (consumații)",
-    "create": "Generează QR",
-    "scan_hint": "Îl scanează cu camera telefonului sau din aplicație, la „Lucrez într-un local”.",
-    "nfc_hint": "Din aplicația Android poți și să apropii telefonul de cel al angajatului (NFC).",
-    "copy": "Copiază linkul",
-    "copied": "Link copiat",
-    "whatsapp": "Trimite pe WhatsApp",
-    "whatsapp_text": "Alătură-te echipei {{venue}} pe Blow Nights:",
-    "expires": "Expiră: {{time}}",
-    "uses": "S-au alăturat: {{count}}",
-    "revoke": "Dezactivează",
-    "revoked": "Invitație dezactivată",
-    "live_title": "Invitații active",
-    "error": "Invitația nu a putut fi creată.",
     "joined_by_invite": "Alăturat prin invitație"
   },
   "staff_join": {
-    "title": "Alătură-te echipei",
-    "subtitle": "Personalul {{venue}}",
-    "scopes": "Vei putea scana:",
-    "name_label": "Numele tău",
-    "name_placeholder": "Ex. Laura",
-    "cta": "Intră",
-    "session_note": "Dacă pe acest dispozitiv este o sesiune deschisă, se va închide.",
-    "invalid": "Invitația nu este validă sau a expirat. Cere alta de la local.",
-    "failed": "Nu s-a putut finaliza. Încearcă din nou peste câteva momente.",
-    "loading": "Se verifică invitația…"
+    "failed": "Nu s-a putut finaliza. Încearcă din nou peste câteva momente."
   },
   "staff_home": {
-    "title": "Personalul {{venue}}",
-    "bar": "Bar",
-    "bar_desc": "Servește consumații",
-    "logout": "Deconectare",
-    "not_staff": "Acest ecran este pentru personalul unui local. Cere localului un QR de acces."
+    "logout": "Deconectare"
   },
-  "venue_admin_scan_drinks": "Scanează consumații",
   "reference_venue": {
     "badge": "Punct de referință",
     "not_associated": "Acest local nu este încă asociat cu Blow Nights",
@@ -3139,9 +3101,10 @@
   "rrpp_pass_pending": "În așteptare",
   "rrpp_issue_refused": "Nu mai e loc pentru: {{names}}. QR-urile lor au revenit în sold.",
   "rrpp_issue_pending": "TCS Gate nu a răspuns pentru: {{names}}. Apasă Retrimite la fiecare peste un minut.",
-  "door_moved_title": "Intrarea este acum pe TCS Gate",
-  "door_moved_text": "Blow Nights nu mai validează bilete. Cere organizatorului linkul de portar TCS Gate.",
   "tcs_gate": {
     "event_no_door": "Acest eveniment nu folosește TCS Gate: biletele lui nu pot fi validate la intrare."
-  }
+  },
+  "bar_moved_title": "Barul este acum pe TCS Gate",
+  "bar_moved_text": "Blow Nights nu mai citește băuturi. Cere localului linkul de bar TCS Gate.",
+  "bar_moved_accounts": "Biletele și băuturile se citesc cu TCS Gate. Acestea sunt conturile de personal pe care le aveai deja: le poți elimina."
 }

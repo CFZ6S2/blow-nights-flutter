@@ -78,13 +78,6 @@
   },
   "door_camera_denied_app": "We can't use the camera. Validate with the pass PIN or allow the camera in the app settings.",
   "nfc_pass": {
-    "hint": "يمكنك أيضًا تقريب هاتفك من هاتف الموظفين (NFC).",
-    "empty_ticket": "هذا الهاتف لا يعرض أي تذكرة. اطلب فتحها وتقريب الهاتف مرة أخرى.",
-    "empty_drink": "هذا الهاتف لا يعرض أي مشروب. اطلب فتحه وتقريب الهاتف مرة أخرى."
-  },
-  "staff_app": {
-    "entry": "أعمل في مكان",
-    "scan_or_tap": "امسح رمز QR الخاص بالمكان أو قرّب هاتفك من هاتف المسؤول (NFC).",
-    "not_invite": "هذه ليست دعوة للموظفين."
+    "hint": "يمكنك أيضًا تقريب هاتفك من هاتف الموظفين (NFC)."
   }
 }

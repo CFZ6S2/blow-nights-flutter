@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'screens/admin/admin_screen.dart';
-import 'screens/admin/bar_scanner_screen.dart';
 import 'screens/admin/city_manager_screen.dart';
 import 'screens/admin/master_partner_screen.dart';
 import 'screens/admin/super_admin_screen.dart';
@@ -20,7 +19,6 @@ import 'screens/business/partner_apply_screen.dart';
 import 'screens/business/partners_landing_screen.dart';
 import 'screens/business/promoter_screens.dart';
 import 'screens/business/public_pages.dart';
-import 'screens/staff/staff_screens.dart';
 import 'screens/bar/bar_order_screen.dart';
 import 'screens/bar/event_bar_screen.dart';
 import 'screens/chat/chat_detail_screen.dart';
@@ -49,6 +47,7 @@ import 'screens/tickets/wallet_screen.dart';
 import 'screens/venues/venue_claims_screen.dart';
 import 'screens/venues/venue_detail_screen.dart';
 import 'screens/visits/visits_screen.dart';
+import 'screens/staff/staff_screens.dart';
 import 'screens/venues/venues_screen.dart';
 import 'theme/app_theme.dart';
 import 'i18n/i18n.dart';
@@ -95,9 +94,7 @@ enum AppRoute {
   cityManager,
   masterPartner,
   venueAdmin,
-  barScanner,
-  staffJoin,
-  staffHome,
+  staffMoved,
   partnersApply,
   businessClaim,
   businessStripe,
@@ -153,6 +150,7 @@ final Map<AppRoute, Widget Function(Map<String, String> args)> screenRegistry = 
   AppRoute.cityManager: (_) => const CityManagerScreen(),
   AppRoute.masterPartner: (_) => const MasterPartnerScreen(),
   AppRoute.venueAdmin: (_) => const VenueAdminScreen(),
+  AppRoute.staffMoved: (_) => const StaffMovedScreen(),
   AppRoute.business: (a) => BusinessLoginScreen(refCode: a['ref'], initialType: a['type']),
   AppRoute.businessClaim: (a) => ClaimVenueScreen(venue: a['venue']),
   AppRoute.businessStripe: (a) => BusinessStripeScreen(refresh: a['refresh'] != null, returned: a['return'] != null),
@@ -165,9 +163,6 @@ final Map<AppRoute, Widget Function(Map<String, String> args)> screenRegistry = 
   AppRoute.partners: (_) => const PartnersLandingScreen(),
   AppRoute.cityPartners: (a) => CityPartnersScreen(citySlug: a['city'] ?? 'madrid'),
   AppRoute.localEntradas: (a) => LocalEntradasScreen(slug: a['slug'] ?? '', giftUserId: a['gift'], refCode: a['ref'] ?? ''),
-  AppRoute.barScanner: (a) => BarScannerScreen(venueId: a['venue'] ?? ''),
-  AppRoute.staffJoin: (a) => StaffJoinScreen(invite: a['i'] ?? ''),
-  AppRoute.staffHome: (_) => const StaffHomeScreen(),
   // App-only (no web page): BLE friend finder.
   AppRoute.friendGroups: (a) => FriendGroupsScreen(joinCode: a['join']),
   AppRoute.friendGroup: (a) => FriendGroupScreen(code: a['code'] ?? ''),

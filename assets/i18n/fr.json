@@ -128,8 +128,7 @@
     "city_change": "Changer de ville",
     "my_plans": "Mes frissons",
     "my_tickets": "Mes entrées",
-    "my_chats": "Mes discussions",
-    "staff_scanners": "Scanners du lieu"
+    "my_chats": "Mes discussions"
   },
   "chat": {
     "title": "Vos Discussions",
@@ -1662,7 +1661,7 @@
   "venue_admin_stat_revenue": "Revenus",
   "venue_admin_anonymous": "Anonyme",
   "venue_admin_no_event": "Sans événement",
-  "tab_door": "Personnel de bar",
+  "tab_door": "Personnel (ancien)",
   "tab_promoters": "Promoteurs",
   "setup_wizard": {
     "welcome": "Bienvenue sur BlowNights",
@@ -1716,20 +1715,12 @@
   },
   "door_tab": {
     "title": "Employés de Porte",
-    "name_placeholder": "Nom",
-    "email_placeholder": "Email",
-    "password_placeholder": "Mot de passe",
-    "add": "Ajouter",
     "loading": "Chargement...",
     "active_status": "Actif (Peut Scanner)",
     "revoked_status": "Révoqué",
     "revoke_access": "Révoquer l'Accès",
-    "reactivate": "Réactiver",
     "empty": "Aucun employé enregistré.",
-    "error_add": "Erreur lors de l'ajout de l'employé. Veuillez réessayer.",
-    "error_toggle": "Erreur lors de la mise à jour de l'employé. Veuillez réessayer.",
-    "employees_section_title": "Comptes du personnel de bar",
-    "employees_section_desc": "Facultatif : créez des comptes avec e-mail et mot de passe pour vos employés si vous préférez un audit d'accès nominal."
+    "error_toggle": "Erreur lors de la mise à jour de l'employé. Veuillez réessayer."
   },
   "venue_config": {
     "save_success": "Configuration enregistrée avec succès.",
@@ -2631,7 +2622,7 @@
   "business_mod_drinks_tagline": "Eliminate bar queues and paper token fraud",
   "business_mod_drinks_feat1": "Admission-included drinks redeemed with a single screen tap at the bar.",
   "business_mod_drinks_feat2": "Digital cocktail menu and advance pre-sales for bottles and mixed drinks.",
-  "business_mod_drinks_feat3": "Ultra-fast bartender scanner built for smartphones, tablets, or existing POS.",
+  "business_mod_drinks_feat3": "Les consommations sont lues au bar avec TCS Gate, sur n'importe quel mobile.",
   "business_mod_drinks_custom": "Tailor premium spirit upgrades and brand supplements directly from your stock.",
   "business_mod_door_title": "Door Access & Turnstile Control",
   "business_mod_door_tagline": "Scan under 0.4s without purchasing proprietary hardware",
@@ -3040,45 +3031,16 @@
   "landing_clubs_cta_rrpp": "Je suis promoteur",
   "map_rrpp_party": "Soirée promoteur · entrée via le promoteur",
   "staff_invite": {
-    "title": "Ajouter du personnel",
-    "desc": "Générez un QR pour que votre équipe entre avec son seul prénom, sans e-mail ni mot de passe. Valable 24 heures et pour plusieurs personnes.",
     "scope_door": "Porte (billets)",
     "scope_bar": "Bar (consommations)",
-    "create": "Générer le QR",
-    "scan_hint": "À scanner avec l'appareil photo du téléphone ou dans l'app, sous « Je travaille dans un lieu ».",
-    "nfc_hint": "Depuis l'app Android, vous pouvez aussi approcher votre téléphone de celui de l'employé (NFC).",
-    "copy": "Copier le lien",
-    "copied": "Lien copié",
-    "whatsapp": "Envoyer par WhatsApp",
-    "whatsapp_text": "Rejoignez l'équipe de {{venue}} sur Blow Nights :",
-    "expires": "Expire : {{time}}",
-    "uses": "Inscrits : {{count}}",
-    "revoke": "Désactiver",
-    "revoked": "Invitation désactivée",
-    "live_title": "Invitations actives",
-    "error": "Impossible de créer l'invitation.",
     "joined_by_invite": "Inscrit par invitation"
   },
   "staff_join": {
-    "title": "Rejoindre l'équipe",
-    "subtitle": "Personnel de {{venue}}",
-    "scopes": "Vous pourrez scanner :",
-    "name_label": "Votre prénom",
-    "name_placeholder": "Ex. Laura",
-    "cta": "Entrer",
-    "session_note": "Si une session est ouverte sur cet appareil, elle sera fermée.",
-    "invalid": "Cette invitation n'est pas valide ou a expiré. Demandez-en une autre au lieu.",
-    "failed": "Impossible de terminer. Réessayez dans un instant.",
-    "loading": "Vérification de l'invitation…"
+    "failed": "Impossible de terminer. Réessayez dans un instant."
   },
   "staff_home": {
-    "title": "Personnel de {{venue}}",
-    "bar": "Bar",
-    "bar_desc": "Servir les consommations",
-    "logout": "Se déconnecter",
-    "not_staff": "Cet écran est réservé au personnel d'un lieu. Demandez au lieu un QR d'accès."
+    "logout": "Se déconnecter"
   },
-  "venue_admin_scan_drinks": "Scanner les consommations",
   "reference_venue": {
     "badge": "Point de référence",
     "not_associated": "Cet établissement n'est pas encore associé à Blow Nights",
@@ -3142,9 +3104,10 @@
   "rrpp_pass_pending": "En attente",
   "rrpp_issue_refused": "Plus de place pour : {{names}}. Leurs QR sont revenus dans votre solde.",
   "rrpp_issue_pending": "TCS Gate n'a pas répondu pour : {{names}}. Appuyez sur Renvoyer pour chacun dans une minute.",
-  "door_moved_title": "L'entrée passe maintenant par TCS Gate",
-  "door_moved_text": "Blow Nights ne valide plus les billets. Demandez à l'organisateur le lien portier de TCS Gate.",
   "tcs_gate": {
     "event_no_door": "Cet événement n'utilise pas TCS Gate : ses billets ne peuvent pas être validés à l'entrée."
-  }
+  },
+  "bar_moved_title": "Le bar passe maintenant par TCS Gate",
+  "bar_moved_text": "Blow Nights ne lit plus les consommations. Demandez à l'établissement le lien bar de TCS Gate.",
+  "bar_moved_accounts": "Les billets et les consommations sont lus avec TCS Gate. Voici les comptes du personnel que vous aviez déjà : vous pouvez les retirer."
 }

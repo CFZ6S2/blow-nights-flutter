@@ -9,7 +9,6 @@ import '../../i18n/i18n.dart';
 import '../../models/firestore_utils.dart';
 import '../../navigation.dart';
 import '../../providers/auth_provider.dart';
-import '../../providers/platform_settings.dart';
 import '../../services/venue_trial.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/admin_ui.dart';
@@ -383,9 +382,6 @@ class _VenueAdminScreenState extends State<VenueAdminScreen> {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(border: Border(top: BorderSide(color: Tw.lineSoft))),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              if (v?['id'] is String && context.watch<PlatformSettings>().flag('moduleCashless'))
-                item(context.t('venue_admin_scan_drinks', fallback: 'Escanear consumiciones'), Icons.local_bar, false,
-                    () => openRoute(context, AppRoute.barScanner, args: {'venue': v!['id'] as String}), color: Tw.live),
               const SizedBox(height: 8),
               const AdminTopBar(),
               const SizedBox(height: 8),
