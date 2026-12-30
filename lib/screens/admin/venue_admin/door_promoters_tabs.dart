@@ -1,11 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../../i18n/i18n.dart';
-import '../../../models/firestore_utils.dart';
-import '../../../navigation.dart';
 import '../../../theme/app_theme.dart';
 import '../../../widgets/admin_ui.dart';
 import '../../../widgets/common.dart';
@@ -29,7 +26,8 @@ InputDecoration _fieldDeco(String hint) => InputDecoration(
       focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Tw.party)),
     );
 
-/// Port of components/venue-admin/DoorTab.tsx: quick staff invites, per-event scanner magic links + named door accounts.
+/// Port of components/venue-admin/DoorTab.tsx: quick bar staff invites + named accounts.
+/// The door is TCS Gate's: no door links or door accounts here.
 class DoorTab extends StatefulWidget {
   final String venueId;
   const DoorTab({super.key, required this.venueId});
@@ -40,9 +38,6 @@ class DoorTab extends StatefulWidget {
 
 class _DoorTabState extends State<DoorTab> {
   final _db = FirebaseFirestore.instance;
-  List<({String id, String title, String date, String? token, bool loading})> _links = [];
-  bool _eventsLoading = true;
-  String? _regenerating;
   List<Map<String, dynamic>> _employees = [];
   bool _loading = true;
   final _name = TextEditingController();
@@ -54,7 +49,6 @@ class _DoorTabState extends State<DoorTab> {
   @override
   void initState() {
     super.initState();
-    _fetchLinks();
     _fetchEmployees();
   }
 
@@ -66,40 +60,6 @@ class _DoorTabState extends State<DoorTab> {
     super.dispose();
   }
 
-  Future<void> _fetchLinks() async {
-    setState(() => _eventsLoading = true);
-    try {
-      final snap = await _db.collection('venues/${widget.venueId}/events').get();
-      String date(Map<String, dynamic> d) {
-        if (d['start_date'] != null) {
-          final dt = parseDate(d['start_date']);
-          if (dt != null) return '${dt.day.toString().padLeft(2, '0')}/${dt.month.toString().padLeft(2, '0')}/${dt.year}';
-        }
-        if (d['date'] is String) return d['date'] as String;
-        final dt = parseDate(d['date']);
-        return dt == null ? '' : '${dt.day.toString().padLeft(2, '0')}/${dt.month.toString().padLeft(2, '0')}/${dt.year}';
-      }
-
-      setState(() => _links = [
-            for (final d in snap.docs) (id: d.id, title: (d.data()['title'] as String?) ?? 'Evento', date: date(d.data()), token: null, loading: true),
-          ]);
-      await Future.wait(_links.map((ev) async {
-        String? token;
-        try {
-          final s = await _db.doc('venues/${widget.venueId}/events/${ev.id}/private/secrets').get();
-          if (s.exists) token = (s.data()?['door_access_token'] ?? s.data()?['scanner_token']) as String?;
-        } catch (_) {}
-        if (mounted) {
-          setState(() => _links = [for (final l in _links) l.id == ev.id ? (id: l.id, title: l.title, date: l.date, token: token, loading: false) : l]);
-        }
-      }));
-    } catch (e) {
-      debugPrint('Error fetching event links: $e');
-    } finally {
-      if (mounted) setState(() => _eventsLoading = false);
-    }
-  }
-
   Future<void> _fetchEmployees() async {
     setState(() => _loading = true);
     try {
@@ -109,30 +69,6 @@ class _DoorTabState extends State<DoorTab> {
       debugPrint('$e');
     }
     if (mounted) setState(() => _loading = false);
-  }
-
-  Future<void> _regenerate(String eventId) async {
-    if (!await confirmDialog(context,
-        message: _i18n.t('door_tab.regen_confirm',
-            fallback:
-                '¿Seguro que quieres invalidar el enlace actual y generar un nuevo token de puerta? El enlace anterior dejará de funcionar inmediatamente.'),
-        danger: true,
-        confirmText: _i18n.t('door_tab.regen_token', fallback: 'Regenerar Token'))) {
-      return;
-    }
-    setState(() => _regenerating = eventId);
-    try {
-      final res = await callFn('regenerateEventDoorToken', {'venueId': widget.venueId, 'eventId': eventId});
-      final token = res['token'] as String?;
-      if (token != null) {
-        setState(() => _links = [for (final l in _links) l.id == eventId ? (id: l.id, title: l.title, date: l.date, token: token, loading: false) : l]);
-        if (mounted) showToast(context, _i18n.t('door_tab.token_regenerated', fallback: 'Token de puerta regenerado con éxito.'));
-      }
-    } catch (_) {
-      if (mounted) showToast(context, _i18n.t('door_tab.error_regen', fallback: 'Error al regenerar token de puerta.'), error: true);
-    } finally {
-      if (mounted) setState(() => _regenerating = null);
-    }
   }
 
   Future<void> _add() async {
@@ -161,50 +97,6 @@ class _DoorTabState extends State<DoorTab> {
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         StaffInvitePanel(venueId: widget.venueId, onChanged: _fetchEmployees),
         const SizedBox(height: 24),
-        AdminCard(
-          radius: 16,
-          color: _panel,
-          borderColor: _panelBorder,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: Tw.party.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Tw.party.withValues(alpha: 0.3)),
-                ),
-                child: const Icon(Icons.qr_code_scanner, color: Tw.sun),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(context.t('door_tab.scanner_links_title', fallback: 'Enlaces de Escáner por Evento'), style: tw(20, weight: bold)),
-                  Text(
-                    context.t('door_tab.scanner_links_desc',
-                        fallback: 'Comparte este enlace con tu personal de puerta. No requiere usuario ni contraseña, solo el enlace seguro con su token.'),
-                    style: tw(12, color: Tw.inkSoft),
-                  ),
-                ]),
-              ),
-            ]),
-            const SizedBox(height: 20),
-            if (_eventsLoading)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 24),
-                child: Text(context.t('door_tab.loading', fallback: 'Cargando...'), textAlign: TextAlign.center, style: tw(12, color: Tw.inkDim)),
-              )
-            else if (_links.isEmpty)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 24),
-                child: Text(context.t('door_tab.no_events', fallback: 'No hay eventos creados.'), textAlign: TextAlign.center, style: tw(12, color: Tw.inkDim)),
-              )
-            else
-              for (final ev in _links) _linkCard(context, ev),
-          ]),
-        ),
-        const SizedBox(height: 32),
         AdminCard(
           radius: 16,
           color: _panel,
@@ -285,63 +177,6 @@ class _DoorTabState extends State<DoorTab> {
           ]),
         ),
       ]);
-
-  Widget _linkCard(BuildContext context, ({String id, String title, String date, String? token, bool loading}) ev) {
-    final token = ev.token;
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: _row.withValues(alpha: 0.8), borderRadius: BorderRadius.circular(12), border: Border.all(color: _rowBorder)),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-          Text(ev.title, style: tw(16, weight: black)),
-          if (ev.date.isNotEmpty)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-              decoration: BoxDecoration(color: Tw.lineSoft, borderRadius: BorderRadius.circular(99)),
-              child: Text(ev.date, style: tw(10, color: Tw.inkSoft)),
-            ),
-        ]),
-        const SizedBox(height: 4),
-        Text(
-          ev.loading
-              ? '...'
-              : token != null
-                  ? '/door?venue=${widget.venueId}&event=${ev.id}&token=${token.length > 10 ? token.substring(0, 10) : token}...'
-                  : 'Sin token configurado',
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: tw(12, color: Tw.inkSoft).copyWith(fontFamily: 'monospace'),
-        ),
-        const SizedBox(height: 12),
-        Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.end, children: [
-          if (token != null) ...[
-            AdminButton(
-              icon: Icons.content_copy,
-              label: context.t('door_tab.copy_link', fallback: 'Copiar Enlace'),
-              onTap: () async {
-                await Clipboard.setData(ClipboardData(text: '$webBase/door?venue=${widget.venueId}&event=${ev.id}&token=$token'));
-                if (context.mounted) showToast(context, context.read<I18n>().t('events_tab.link_copied', fallback: 'Enlace copiado al portapapeles'));
-              },
-            ),
-            AdminButton(
-              icon: Icons.open_in_new,
-              label: context.t('door_tab.open_scanner', fallback: 'Abrir Escáner'),
-              color: Tw.lineSoft,
-              onTap: () => openRoute(context, AppRoute.door, args: {'venue': widget.venueId, 'event': ev.id, 'token': token}),
-            ),
-          ],
-          AdminButton(
-            icon: Icons.sync,
-            label: _regenerating == ev.id ? '...' : context.t('door_tab.regen_token', fallback: 'Regenerar'),
-            color: Tw.red400,
-            outlined: true,
-            onTap: _regenerating == ev.id ? null : () => _regenerate(ev.id),
-          ),
-        ]),
-      ]),
-    );
-  }
 }
 
 /// Port of components/venue-admin/PromotersTab.tsx

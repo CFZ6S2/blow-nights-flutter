@@ -804,15 +804,6 @@ class _LandingScreenState extends State<LandingScreen> {
               child: Label(context.t('landing_clubs_cta_rrpp'), size: 14, weight: semibold, color: Tw.white, tracking: 0.05, align: TextAlign.center),
             ),
           ),
-          const SizedBox(height: 16),
-          Pressable(
-            onTap: () => openRoute(context, AppRoute.scanner),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-              decoration: BoxDecoration(color: Tw.panelSoft, borderRadius: BorderRadius.circular(16), border: Border.all(color: Tw.line)),
-              child: Label(context.t('landing_clubs_cta_scanner'), size: 14, weight: semibold, color: Tw.white, tracking: 0.05, align: TextAlign.center),
-            ),
-          ),
         ]),
       );
 
@@ -834,7 +825,6 @@ class _LandingScreenState extends State<LandingScreen> {
           link('landing_footer_radar', () => _openRadar()),
           link('landing_footer_tickets', () => openRoute(context, AppRoute.entradas)),
           link('landing_footer_venues', () => openRoute(context, AppRoute.business)),
-          link('landing_footer_scanner', () => openRoute(context, AppRoute.scanner)),
           link('landing_footer_privacy', () => openRoute(context, AppRoute.privacy)),
           link('landing_footer_terms', () => openRoute(context, AppRoute.terms)),
         ]),

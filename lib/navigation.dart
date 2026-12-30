@@ -9,7 +9,6 @@ import 'screens/admin/admin_screen.dart';
 import 'screens/admin/bar_scanner_screen.dart';
 import 'screens/admin/city_manager_screen.dart';
 import 'screens/admin/master_partner_screen.dart';
-import 'screens/admin/scanner_screens.dart';
 import 'screens/admin/super_admin_screen.dart';
 import 'screens/admin/venue_admin_screen.dart';
 import 'screens/auth/login_screen.dart';
@@ -96,8 +95,6 @@ enum AppRoute {
   cityManager,
   masterPartner,
   venueAdmin,
-  scanner,
-  door,
   barScanner,
   staffJoin,
   staffHome,
@@ -156,7 +153,6 @@ final Map<AppRoute, Widget Function(Map<String, String> args)> screenRegistry = 
   AppRoute.cityManager: (_) => const CityManagerScreen(),
   AppRoute.masterPartner: (_) => const MasterPartnerScreen(),
   AppRoute.venueAdmin: (_) => const VenueAdminScreen(),
-  AppRoute.scanner: (a) => ScannerScreen(mode: a['mode'], deviceId: a['device']),
   AppRoute.business: (a) => BusinessLoginScreen(refCode: a['ref'], initialType: a['type']),
   AppRoute.businessClaim: (a) => ClaimVenueScreen(venue: a['venue']),
   AppRoute.businessStripe: (a) => BusinessStripeScreen(refresh: a['refresh'] != null, returned: a['return'] != null),
@@ -172,7 +168,6 @@ final Map<AppRoute, Widget Function(Map<String, String> args)> screenRegistry = 
   AppRoute.barScanner: (a) => BarScannerScreen(venueId: a['venue'] ?? ''),
   AppRoute.staffJoin: (a) => StaffJoinScreen(invite: a['i'] ?? ''),
   AppRoute.staffHome: (_) => const StaffHomeScreen(),
-  AppRoute.door: (a) => DoorScreen(venueId: a['venue'] ?? '', eventId: a['event'] ?? '', token: a['token'] ?? ''),
   // App-only (no web page): BLE friend finder.
   AppRoute.friendGroups: (a) => FriendGroupsScreen(joinCode: a['join']),
   AppRoute.friendGroup: (a) => FriendGroupScreen(code: a['code'] ?? ''),
