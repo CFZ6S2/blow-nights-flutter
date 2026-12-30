@@ -12,10 +12,18 @@ import 'common.dart';
 /// Build with --dart-define-from-file=dart_defines.json (same key as NEXT_PUBLIC_GOOGLE_PLACES_API_KEY).
 const _apiKey = String.fromEnvironment('PLACES_API_KEY');
 
+/// Two-letter country of a Google place: TCS Gate asks for it to open a venue.
+String? placeCountry(Object? components) {
+  for (final c in components is List ? components : const []) {
+    if (c is Map && c['types'] is List && (c['types'] as List).contains('country')) return c['shortText'] as String?;
+  }
+  return null;
+}
+
 /// Port of components/AddressAutocomplete.tsx (Google Places API (New) autocomplete + place details).
 class AddressAutocomplete extends StatefulWidget {
   final TextEditingController controller;
-  final void Function(({String address, double lat, double lng}) result)? onSelect;
+  final void Function(({String address, double lat, double lng, String? placeId, String? country}) result)? onSelect;
   final String placeholder;
   final String lang;
   const AddressAutocomplete({super.key, required this.controller, this.onSelect, this.placeholder = 'Buscar dirección...', this.lang = 'es'});
@@ -77,7 +85,7 @@ class _AddressAutocompleteState extends State<AddressAutocomplete> {
     if (onSelect != null && _apiKey.isNotEmpty) {
       try {
         final res = await http.get(
-          Uri.parse('https://places.googleapis.com/v1/places/${p.placeId}?fields=formattedAddress,location&sessionToken=$_session'),
+          Uri.parse('https://places.googleapis.com/v1/places/${p.placeId}?fields=formattedAddress,location,addressComponents&sessionToken=$_session'),
           headers: {'X-Goog-Api-Key': _apiKey},
         );
         if (res.statusCode == 200) {
@@ -87,10 +95,12 @@ class _AddressAutocompleteState extends State<AddressAutocomplete> {
             address: (place['formattedAddress'] as String?) ?? p.description,
             lat: (loc?['latitude'] as num?)?.toDouble() ?? 0,
             lng: (loc?['longitude'] as num?)?.toDouble() ?? 0,
+            placeId: p.placeId,
+            country: placeCountry(place['addressComponents']),
           ));
         }
       } catch (_) {
-        onSelect((address: p.description, lat: 0, lng: 0));
+        onSelect((address: p.description, lat: 0, lng: 0, placeId: null, country: null));
       }
     }
     _session = uuidV4();
