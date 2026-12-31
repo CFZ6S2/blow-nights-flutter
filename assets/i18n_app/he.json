@@ -79,5 +79,14 @@
   "door_camera_denied_app": "We can't use the camera. Validate with the pass PIN or allow the camera in the app settings.",
   "nfc_pass": {
     "hint": "אפשר גם לקרב את הטלפון שלך לטלפון של הצוות (NFC)."
+  },
+  "drink_link": {
+    "ask": "שישלמו לי",
+    "sheet_title": "קישור כדי שישלמו לך",
+    "sheet_desc": "שתפו את הקישור. מי שיפתח אותו ישלם על המשקה בכרטיס, בלי אפליקציה ובלי חשבון, והוא יגיע ל«המשקאות שלי». תקף למשקה אחד ל-24 שעות.",
+    "sheet_venue": "מי שיפתח אותו יראה את שם המקום.",
+    "show_nick": "להציג את הכינוי שלי",
+    "create": "יצירת קישור",
+    "share_text": "מזמינים אותי למשקה?"
   }
 }

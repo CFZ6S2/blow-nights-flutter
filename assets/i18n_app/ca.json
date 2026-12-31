@@ -79,5 +79,14 @@
   "door_camera_denied_app": "No podemos usar la cámara. Valida con el PIN del pase o permite la cámara en los ajustes de la app.",
   "nfc_pass": {
     "hint": "També pots apropar el teu mòbil al del personal (NFC)."
+  },
+  "drink_link": {
+    "ask": "Que me la paguin",
+    "sheet_title": "Enllaç perquè te la paguin",
+    "sheet_desc": "Comparteix aquest enllaç. Qui l'obri paga aquesta copa amb targeta, sense app ni compte, i t'arriba a «Les meves copes». Val per a una copa durant 24 hores.",
+    "sheet_venue": "Qui l'obri veurà el nom del local.",
+    "show_nick": "Que es vegi el meu @nick",
+    "create": "Crear enllaç",
+    "share_text": "Em convides a una copa?"
   }
 }

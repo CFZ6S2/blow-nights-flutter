@@ -382,7 +382,8 @@ class _ConsumptionScreenState extends State<ConsumptionScreen> {
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
                     child: _pill(
-                        '🎁 Invitación de @${safeStr(t['giftedByNick']).isNotEmpty ? t['giftedByNick'] : 'un amigo'}', const Color(0xFFF9A8D4), Tw.pink500),
+                        // Only a Blow Nights user is an @nick: whoever paid from a link typed any name.
+                        '🎁 Invitación de ${safeStr(t['giftedByUid']).isNotEmpty ? '@' : ''}${safeStr(t['giftedByNick']).isNotEmpty ? t['giftedByNick'] : 'un amigo'}', const Color(0xFFF9A8D4), Tw.pink500),
                   ),
               ]),
             ),

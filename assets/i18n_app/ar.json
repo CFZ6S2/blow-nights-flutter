@@ -79,5 +79,14 @@
   "door_camera_denied_app": "We can't use the camera. Validate with the pass PIN or allow the camera in the app settings.",
   "nfc_pass": {
     "hint": "يمكنك أيضًا تقريب هاتفك من هاتف الموظفين (NFC)."
+  },
+  "drink_link": {
+    "ask": "ليدفعها لي شخص آخر",
+    "sheet_title": "رابط ليدفعوا لك",
+    "sheet_desc": "شارك هذا الرابط. من يفتحه يدفع ثمن هذا المشروب بالبطاقة، دون تطبيق أو حساب، ويصلك في «مشروباتي». صالح لمشروب واحد لمدة 24 ساعة.",
+    "sheet_venue": "من يفتحه سيرى اسم المكان.",
+    "show_nick": "إظهار اسمي المستعار",
+    "create": "إنشاء رابط",
+    "share_text": "هل تدعوني إلى مشروب؟"
   }
 }
