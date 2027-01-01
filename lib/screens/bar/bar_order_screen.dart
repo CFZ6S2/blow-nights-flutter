@@ -177,6 +177,7 @@ class _BarOrderScreenState extends State<BarOrderScreen> {
   Future<void> _askFor(Map<String, dynamic> product, String mixer) async {
     final i18n = context.read<I18n>();
     var showNick = true;
+    var quantity = 1;
     final create = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
@@ -194,6 +195,20 @@ class _BarOrderScreenState extends State<BarOrderScreen> {
               const SizedBox(height: 8),
               Text(i18n.t('drink_link.sheet_venue'), style: tw(12, color: Tw.inkSoft)),
               const SizedBox(height: 8),
+              Row(children: [
+                Expanded(child: Text(i18n.t('drink_link.quantity'), style: tw(14, weight: bold))),
+                IconButton(
+                    tooltip: '${i18n.t('drink_link.quantity')} −1',
+                    color: Tw.white,
+                    onPressed: quantity > 1 ? () => setSheet(() => quantity--) : null,
+                    icon: const Icon(Icons.remove_circle_outline)),
+                Text('$quantity', style: tw(14, weight: bold)),
+                IconButton(
+                    tooltip: '${i18n.t('drink_link.quantity')} +1',
+                    color: Tw.white,
+                    onPressed: quantity < 10 ? () => setSheet(() => quantity++) : null,
+                    icon: const Icon(Icons.add_circle_outline)),
+              ]),
               Row(children: [
                 Expanded(child: Text(i18n.t('drink_link.show_nick'), style: tw(14, weight: bold))),
                 Switch(
@@ -227,6 +242,7 @@ class _BarOrderScreenState extends State<BarOrderScreen> {
         'productId': product['id'],
         'selectedMixer': mixer.isEmpty ? null : mixer,
         'hideNick': !showNick,
+        'quantity': quantity,
       });
       await SharePlus.instance.share(ShareParams(text: '${i18n.t('drink_link.share_text')} ${(res.data as Map)['url']}'));
     } on FirebaseFunctionsException catch (e) {

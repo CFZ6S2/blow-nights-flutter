@@ -83,7 +83,8 @@
   "drink_link": {
     "ask": "Me la faire offrir",
     "sheet_title": "Lien pour te la faire offrir",
-    "sheet_desc": "Partage ce lien. Celui qui l'ouvre paie ce verre par carte, sans appli ni compte, et il arrive dans « Mes boissons ». Valable pour un verre pendant 24 heures.",
+    "quantity": "Combien de verres",
+    "sheet_desc": "Partage ce lien. Celui qui l'ouvre paie par carte, sans appli ni compte, et ça arrive dans « Mes boissons ». Valable pour un seul paiement pendant 24 heures.",
     "sheet_venue": "Celui qui l'ouvre verra le nom de l'établissement.",
     "show_nick": "Afficher mon @nick",
     "create": "Créer le lien",

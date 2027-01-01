@@ -83,7 +83,8 @@
   "drink_link": {
     "ask": "Que me paguem",
     "sheet_title": "Link para te pagarem",
-    "sheet_desc": "Partilha este link. Quem o abrir paga esta bebida com cartão, sem app nem conta, e chega a «Minhas bebidas». Vale para uma bebida durante 24 horas.",
+    "quantity": "Quantas bebidas",
+    "sheet_desc": "Partilha este link. Quem o abrir paga com cartão, sem app nem conta, e chega a «Minhas bebidas». Vale para um único pagamento durante 24 horas.",
     "sheet_venue": "Quem o abrir verá o nome do local.",
     "show_nick": "Mostrar o meu @nick",
     "create": "Criar link",

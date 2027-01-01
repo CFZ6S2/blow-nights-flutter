@@ -83,7 +83,8 @@
   "drink_link": {
     "ask": "Que me la paguin",
     "sheet_title": "Enllaç perquè te la paguin",
-    "sheet_desc": "Comparteix aquest enllaç. Qui l'obri paga aquesta copa amb targeta, sense app ni compte, i t'arriba a «Les meves copes». Val per a una copa durant 24 hores.",
+    "quantity": "Quantes copes",
+    "sheet_desc": "Comparteix aquest enllaç. Qui l'obri paga amb targeta, sense app ni compte, i t'arriba a «Les meves copes». Val per a un sol pagament durant 24 hores.",
     "sheet_venue": "Qui l'obri veurà el nom del local.",
     "show_nick": "Que es vegi el meu @nick",
     "create": "Crear enllaç",

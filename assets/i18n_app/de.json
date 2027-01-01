@@ -83,7 +83,8 @@
   "drink_link": {
     "ask": "Einladen lassen",
     "sheet_title": "Link zum Einladenlassen",
-    "sheet_desc": "Teile diesen Link. Wer ihn öffnet, zahlt dieses Getränk per Karte, ohne App oder Konto, und es landet in „Meine Getränke“. Gilt 24 Stunden für ein Getränk.",
+    "quantity": "Wie viele Getränke",
+    "sheet_desc": "Teile diesen Link. Wer ihn öffnet, zahlt per Karte, ohne App oder Konto, und es landet in „Meine Getränke“. Gilt 24 Stunden für eine Zahlung.",
     "sheet_venue": "Wer ihn öffnet, sieht den Namen des Lokals.",
     "show_nick": "Meinen @Nick zeigen",
     "create": "Link erstellen",

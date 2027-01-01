@@ -83,7 +83,8 @@
   "drink_link": {
     "ask": "Fattela offrire",
     "sheet_title": "Link per fartela offrire",
-    "sheet_desc": "Condividi questo link. Chi lo apre paga questo drink con carta, senza app né account, e ti arriva in «I miei drink». Vale per un drink per 24 ore.",
+    "quantity": "Quanti drink",
+    "sheet_desc": "Condividi questo link. Chi lo apre paga con carta, senza app né account, e ti arriva in «I miei drink». Vale per un solo pagamento per 24 ore.",
     "sheet_venue": "Chi lo apre vedrà il nome del locale.",
     "show_nick": "Mostra il mio @nick",
     "create": "Crea link",

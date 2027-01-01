@@ -83,7 +83,8 @@
   "drink_link": {
     "ask": "Să mi-o plătească altcineva",
     "sheet_title": "Link ca să ți-o plătească",
-    "sheet_desc": "Distribuie acest link. Cine îl deschide plătește băutura cu cardul, fără aplicație sau cont, și îți ajunge în „Băuturile mele”. Valabil pentru o băutură, 24 de ore.",
+    "quantity": "Câte băuturi",
+    "sheet_desc": "Distribuie acest link. Cine îl deschide plătește cu cardul, fără aplicație sau cont, și îți ajunge în „Băuturile mele”. Valabil pentru o singură plată, 24 de ore.",
     "sheet_venue": "Cine îl deschide va vedea numele localului.",
     "show_nick": "Arată @nick-ul meu",
     "create": "Creează link",

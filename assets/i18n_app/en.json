@@ -83,7 +83,8 @@
   "drink_link": {
     "ask": "Get it paid for me",
     "sheet_title": "Link to get it paid",
-    "sheet_desc": "Share this link. Whoever opens it pays for this drink by card, with no app or account, and it lands in “My drinks”. Good for one drink for 24 hours.",
+    "quantity": "How many drinks",
+    "sheet_desc": "Share this link. Whoever opens it pays by card, with no app or account, and it lands in “My drinks”. Good for one payment for 24 hours.",
     "sheet_venue": "Whoever opens it will see the venue's name.",
     "show_nick": "Show my @nick",
     "create": "Create link",
