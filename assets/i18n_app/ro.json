@@ -79,5 +79,15 @@
   "door_camera_denied_app": "We can't use the camera. Validate with the pass PIN or allow the camera in the app settings.",
   "nfc_pass": {
     "hint": "Poți și să apropii telefonul de cel al personalului (NFC)."
+  },
+  "drink_link": {
+    "ask": "Să mi-o plătească altcineva",
+    "sheet_title": "Link ca să ți-o plătească",
+    "quantity": "Câte băuturi",
+    "sheet_desc": "Distribuie acest link. Cine îl deschide plătește cu cardul, fără aplicație sau cont, și îți ajunge în „Băuturile mele”. Valabil pentru o singură plată, 24 de ore.",
+    "sheet_venue": "Cine îl deschide va vedea numele localului.",
+    "show_nick": "Arată @nick-ul meu",
+    "create": "Creează link",
+    "share_text": "Îmi oferi o băutură?"
   }
 }

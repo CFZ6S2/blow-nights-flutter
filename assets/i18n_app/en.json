@@ -79,5 +79,15 @@
   "door_camera_denied_app": "We can't use the camera. Validate with the pass PIN or allow the camera in the app settings.",
   "nfc_pass": {
     "hint": "You can also tap your phone on the staff's phone (NFC)."
+  },
+  "drink_link": {
+    "ask": "Get it paid for me",
+    "sheet_title": "Link to get it paid",
+    "quantity": "How many drinks",
+    "sheet_desc": "Share this link. Whoever opens it pays by card, with no app or account, and it lands in “My drinks”. Good for one payment for 24 hours.",
+    "sheet_venue": "Whoever opens it will see the venue's name.",
+    "show_nick": "Show my @nick",
+    "create": "Create link",
+    "share_text": "Buy me a drink?"
   }
 }

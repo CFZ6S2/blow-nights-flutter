@@ -79,5 +79,15 @@
   "door_camera_denied_app": "We can't use the camera. Validate with the pass PIN or allow the camera in the app settings.",
   "nfc_pass": {
     "hint": "Du kannst dein Handy auch an das Handy des Personals halten (NFC)."
+  },
+  "drink_link": {
+    "ask": "Einladen lassen",
+    "sheet_title": "Link zum Einladenlassen",
+    "quantity": "Wie viele Getränke",
+    "sheet_desc": "Teile diesen Link. Wer ihn öffnet, zahlt per Karte, ohne App oder Konto, und es landet in „Meine Getränke“. Gilt 24 Stunden für eine Zahlung.",
+    "sheet_venue": "Wer ihn öffnet, sieht den Namen des Lokals.",
+    "show_nick": "Meinen @Nick zeigen",
+    "create": "Link erstellen",
+    "share_text": "Lädst du mich auf einen Drink ein?"
   }
 }

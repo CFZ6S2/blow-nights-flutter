@@ -5,8 +5,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../models/firestore_utils.dart';
+import '../../i18n/i18n.dart';
 import '../../navigation.dart';
 import '../../providers/auth_provider.dart';
 import '../../theme/app_theme.dart';
@@ -167,6 +169,86 @@ class _BarOrderScreenState extends State<BarOrderScreen> {
       }
     } catch (_) {
       _error = 'Error al procesar la compra.';
+    }
+    if (mounted) setState(() => _buyingId = null);
+  }
+
+  /// A link for someone else to pay this drink on the web, without the app (web: components/DrinkLinkSheet.tsx).
+  Future<void> _askFor(Map<String, dynamic> product, String mixer) async {
+    final i18n = context.read<I18n>();
+    var showNick = true;
+    var quantity = 1;
+    final create = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Tw.panel,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) => SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Text(i18n.t('drink_link.sheet_title'), style: tw(18, weight: black)),
+              const SizedBox(height: 4),
+              Text('${safeStr(product['name'])}${mixer.isEmpty ? '' : ' + $mixer'}', style: tw(14, weight: bold, color: Tw.sun)),
+              const SizedBox(height: 12),
+              Text(i18n.t('drink_link.sheet_desc'), style: tw(12, color: Tw.inkSoft)),
+              const SizedBox(height: 8),
+              Text(i18n.t('drink_link.sheet_venue'), style: tw(12, color: Tw.inkSoft)),
+              const SizedBox(height: 8),
+              Row(children: [
+                Expanded(child: Text(i18n.t('drink_link.quantity'), style: tw(14, weight: bold))),
+                IconButton(
+                    tooltip: '${i18n.t('drink_link.quantity')} −1',
+                    color: Tw.white,
+                    onPressed: quantity > 1 ? () => setSheet(() => quantity--) : null,
+                    icon: const Icon(Icons.remove_circle_outline)),
+                Text('$quantity', style: tw(14, weight: bold)),
+                IconButton(
+                    tooltip: '${i18n.t('drink_link.quantity')} +1',
+                    color: Tw.white,
+                    onPressed: quantity < 10 ? () => setSheet(() => quantity++) : null,
+                    icon: const Icon(Icons.add_circle_outline)),
+              ]),
+              Row(children: [
+                Expanded(child: Text(i18n.t('drink_link.show_nick'), style: tw(14, weight: bold))),
+                Switch(
+                    value: showNick,
+                    activeThumbColor: Tw.white,
+                    activeTrackColor: Tw.party,
+                    onChanged: (v) => setSheet(() => showNick = v)),
+              ]),
+              const SizedBox(height: 16),
+              GradientButton(
+                label: i18n.t('drink_link.create'),
+                gradient: const LinearGradient(colors: [Tw.party, Color(0xFFDB2777)]),
+                radius: 12,
+                fontSize: 14,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                onTap: () => Navigator.of(ctx).pop(true),
+              ),
+            ]),
+          ),
+        ),
+      ),
+    );
+    if (create != true || !mounted) return;
+    setState(() {
+      _buyingId = product['id'] as String;
+      _error = null;
+    });
+    try {
+      final res = await FirebaseFunctions.instance.httpsCallable('createDrinkLink').call({
+        'venueId': _venueId,
+        'productId': product['id'],
+        'selectedMixer': mixer.isEmpty ? null : mixer,
+        'hideNick': !showNick,
+        'quantity': quantity,
+      });
+      await SharePlus.instance.share(ShareParams(text: '${i18n.t('drink_link.share_text')} ${(res.data as Map)['url']}'));
+    } on FirebaseFunctionsException catch (e) {
+      _error = (e.message ?? '').isNotEmpty ? e.message : 'Error al crear el enlace.';
+    } catch (_) {
+      _error = 'Error al crear el enlace.';
     }
     if (mounted) setState(() => _buyingId = null);
   }
@@ -466,6 +548,22 @@ class _BarOrderScreenState extends State<BarOrderScreen> {
               ),
           ]),
         ),
+        if (!outOfStock) ...[
+          const SizedBox(height: 12),
+          Pressable(
+            onTap: buying ? () {} : () => _askFor(p, selected),
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              decoration: BoxDecoration(color: Tw.line, borderRadius: BorderRadius.circular(12)),
+              child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                const Icon(Icons.link, size: 16, color: Tw.white),
+                const SizedBox(width: 6),
+                Text(context.t('drink_link.ask'), style: tw(12, weight: bold)),
+              ]),
+            ),
+          ),
+        ],
       ]),
     );
   }
