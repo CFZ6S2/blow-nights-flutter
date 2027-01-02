@@ -9,7 +9,9 @@ import '../../providers/auth_provider.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/dynamic_qr.dart';
+import '../../services/gate_beacon.dart';
 import '../../services/ticket_qr.dart';
+import '../../widgets/gate_beacon_card.dart';
 
 /// sessionStorage 'lastGuestAccess' equivalent: lives for the app session.
 String? _lastGuestAccess;
@@ -52,6 +54,13 @@ class _PassScreenState extends State<PassScreen> {
           final qr = ticketQrSource(t, secrets.exists ? secrets.data() : null);
           t['qrTicketId'] = qr.id;
           t['secretKey'] = qr.secretKey;
+          // getGuestTicket already brings these three.
+          if (isTcsTicket(t)) {
+            final ev = (await db.doc('venues/${t['venueId']}/events/${t['eventId']}').get()).data();
+            t['countsDepartures'] = ev?['countsDepartures'] == true;
+            t['eventStartsAt'] = parseDate(ev?['start_date'])?.millisecondsSinceEpoch;
+            t['eventEndsAt'] = parseDate(ev?['end_date'])?.millisecondsSinceEpoch;
+          }
           _ticket = t;
         }
       }
@@ -91,6 +100,16 @@ class _PassScreenState extends State<PassScreen> {
       return _error(context, Icons.lock, context.t('pass.error.access_denied_title'), context.t('pass.error.access_denied_desc'));
     }
     final flyer = t['flyerUrl'] as String?;
+    final beacon = !['valid', 'used'].contains(t['status'])
+        ? null
+        : GateBeacon.of(
+            gateTicketId: t['qrTicketId'] as String?,
+            gateSecretKey: t['secretKey'] as String?,
+            counts: t['countsDepartures'] == true,
+            startsAt: (t['eventStartsAt'] as num?)?.toInt(),
+            endsAt: (t['eventEndsAt'] as num?)?.toInt(),
+            title: safeStr(t['eventTitle']),
+          );
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -225,6 +244,7 @@ class _PassScreenState extends State<PassScreen> {
                           padding: const EdgeInsets.symmetric(vertical: 24),
                           child: Text(context.t('pass.no_qr', fallback: 'QR no disponible'), style: tw(12, color: Tw.inkDim)),
                         ),
+                      if (beacon != null) ...[const SizedBox(height: 16), GateBeaconCard(beacon: beacon)],
                       if (t['status'] == 'valid') ...[
                         const SizedBox(height: 16),
                         Padding(

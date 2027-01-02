@@ -6,6 +6,7 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import com.blownights.finder.finder.FinderChannels
+import com.blownights.finder.gate.GateBeaconChannel
 import com.blownights.finder.pass.PassHceService
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -13,10 +14,12 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private var finder: FinderChannels? = null
+    private var gateBeacon: GateBeaconChannel? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         finder = FinderChannels(this, flutterEngine.dartExecutor.binaryMessenger)
+        gateBeacon = GateBeaconChannel(this, flutterEngine.dartExecutor.binaryMessenger)
         // The door scanner sends the user here after the camera permission was denied.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "blownights/system").setMethodCallHandler { call, result ->
             if (call.method == "openAppSettings") {
@@ -44,6 +47,7 @@ class MainActivity : FlutterActivity() {
         // The radar service may keep running; it must stop asking this engine to renew keys.
         finder?.detach()
         finder = null
+        gateBeacon = null
         // No screen is left to show a ticket or drink: stop answering scanners.
         PassHceService.onHandedOver = null
         PassHceService.payload = null
@@ -51,7 +55,7 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
-        if (finder?.onPermissionsResult(requestCode) != true) {
+        if (finder?.onPermissionsResult(requestCode) != true && gateBeacon?.onPermissionsResult(requestCode) != true) {
             super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         }
     }

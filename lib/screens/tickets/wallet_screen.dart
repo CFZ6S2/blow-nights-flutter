@@ -15,7 +15,9 @@ import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/dynamic_qr.dart';
 import '../../widgets/ticket_modals.dart';
+import '../../services/gate_beacon.dart';
 import '../../services/ticket_qr.dart';
+import '../../widgets/gate_beacon_card.dart';
 
 String currencySymbol(String c) => switch (c.toLowerCase()) { 'eur' => '€', 'gbp' => '£', _ => c.toUpperCase() };
 
@@ -335,12 +337,14 @@ class _TicketDetailState extends State<_TicketDetail> {
   late final Map<String, dynamic> _t = {...widget.ticket};
   Map<String, dynamic>? _secrets;
   bool _secretsLoaded = false;
+  GateBeacon? _beacon;
   bool _cancellingListing = false;
   bool _cancellingBuyback = false;
 
   @override
   void initState() {
     super.initState();
+    if (isTcsTicket(_t) && ['valid', 'used'].contains(_t['status'])) _loadBeacon();
     if (_t['status'] == 'valid') {
       FirebaseFirestore.instance.doc('tickets/${_t['id']}/private/secrets').get().then((s) {
         if (mounted) {
@@ -353,6 +357,25 @@ class _TicketDetailState extends State<_TicketDetail> {
         if (mounted) setState(() => _secretsLoaded = true);
       });
     }
+  }
+
+  /// An event of TCS Gate that counts who leaves: also with the ticket already used, which is when the person is inside.
+  Future<void> _loadBeacon() async {
+    try {
+      final db = FirebaseFirestore.instance;
+      final ev = (await db.doc('venues/${_t['venueId']}/events/${_t['eventId']}').get()).data();
+      if (ev?['countsDepartures'] != true) return;
+      final qr = ticketQrSource(_t, (await db.doc('tickets/${_t['id']}/private/secrets').get()).data());
+      final beacon = GateBeacon.of(
+        gateTicketId: qr.id,
+        gateSecretKey: qr.secretKey,
+        counts: true,
+        startsAt: parseDate(ev?['start_date'])?.millisecondsSinceEpoch,
+        endsAt: parseDate(ev?['end_date'])?.millisecondsSinceEpoch,
+        title: safeStr(ev?['title'] ?? _t['eventTitle']),
+      );
+      if (mounted) setState(() => _beacon = beacon);
+    } catch (_) {} // offline: the ticket works the same
   }
 
   Future<void> _cancelListing() async {
@@ -502,6 +525,7 @@ class _TicketDetailState extends State<_TicketDetail> {
                             Text(context.t('wallet.ticket_already_scanned', fallback: 'Esta entrada ya fue escaneada'), style: tw(14, color: Tw.inkDim)),
                           ]),
                         ),
+                      if (_beacon != null) Padding(padding: const EdgeInsets.only(bottom: 24), child: GateBeaconCard(beacon: _beacon!)),
                       if (valid) ...[
                         // TCS Gate tickets can't be resold or bought back yet (functions/modules/tickets.js); passing them on works.
                         if (isTcsTicket(t))

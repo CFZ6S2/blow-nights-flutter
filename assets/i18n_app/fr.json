@@ -89,5 +89,15 @@
     "show_nick": "Afficher mon @nick",
     "create": "Créer le lien",
     "share_text": "Tu m'offres un verre ?"
+  },
+  "gate_beacon": {
+    "title_on": "Ton téléphone signale que tu es encore là",
+    "title_off": "Active le Bluetooth de ton billet",
+    "body": "Cet événement compte les départs. Les téléphones de la salle captent un code, sans ton nom ni ta position. 30 minutes après ta sortie, ta place se libère et ton billet n'est plus valable. Il s'éteint tout seul à la fin.",
+    "on": "Activer",
+    "off": "Désactiver",
+    "later": "Tu pourras l'activer à partir de 3 heures avant l'événement.",
+    "none": "Ce téléphone ne peut pas le signaler en Bluetooth. Ton billet reste valable.",
+    "notification": "Ton téléphone signale que tu es encore à l'événement"
   }
 }

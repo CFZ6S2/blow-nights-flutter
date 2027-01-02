@@ -54,6 +54,12 @@
             android:name=".finder.ProximityService"
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
+        <!-- TCS Gate ticket of an event that counts who leaves: advertises its code until the event ends, with a
+             notification that switches it off (gate/GateBeaconService.kt) -->
+        <service
+            android:name=".gate.GateBeaconService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
         <!-- Friend finder: phone-to-phone NFC group invite (finder/InviteHceService.kt) -->
         <service
             android:name=".finder.InviteHceService"
