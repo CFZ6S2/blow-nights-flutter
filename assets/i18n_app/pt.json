@@ -89,5 +89,15 @@
     "show_nick": "Mostrar o meu @nick",
     "create": "Criar link",
     "share_text": "Ofereces-me uma bebida?"
+  },
+  "gate_beacon": {
+    "title_on": "O teu telemóvel avisa que ainda estás aqui",
+    "title_off": "Liga o Bluetooth do teu bilhete",
+    "body": "Este evento conta quem sai. Os telemóveis da sala captam um código, sem o teu nome nem a tua localização. 30 minutos depois de saíres, o teu lugar fica livre e o bilhete deixa de valer. Desliga-se sozinho no fim.",
+    "on": "Ligar",
+    "off": "Desligar",
+    "later": "Podes ligá-lo a partir de 3 horas antes do evento.",
+    "none": "Este telemóvel não pode avisar por Bluetooth. O teu bilhete vale na mesma.",
+    "notification": "O teu telemóvel avisa que ainda estás no evento"
   }
 }

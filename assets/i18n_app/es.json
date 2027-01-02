@@ -89,5 +89,15 @@
     "show_nick": "Que se vea mi @nick",
     "create": "Crear enlace",
     "share_text": "Me invitas a una copa"
+  },
+  "gate_beacon": {
+    "title_on": "Tu móvil avisa de que sigues aquí",
+    "title_off": "Enciende el Bluetooth de tu entrada",
+    "body": "Este evento cuenta quién se va. Los móviles de la sala captan un código, sin tu nombre ni tu ubicación. Si sales y pasan 30 minutos, tu plaza queda libre y tu entrada ya no vale. Se apaga solo al acabar.",
+    "on": "Encender",
+    "off": "Apagar",
+    "later": "Podrás encenderlo desde 3 horas antes del evento.",
+    "none": "Este móvil no puede avisar por Bluetooth. Tu entrada vale igual.",
+    "notification": "Tu móvil avisa de que sigues en el evento"
   }
 }

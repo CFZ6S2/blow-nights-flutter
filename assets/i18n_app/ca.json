@@ -89,5 +89,15 @@
     "show_nick": "Que es vegi el meu @nick",
     "create": "Crear enllaç",
     "share_text": "Em convides a una copa?"
+  },
+  "gate_beacon": {
+    "title_on": "El teu mòbil avisa que encara hi ets",
+    "title_off": "Encén el Bluetooth de la teva entrada",
+    "body": "Aquest esdeveniment compta qui marxa. Els mòbils de la sala capten un codi, sense el teu nom ni la teva ubicació. Si surts i passen 30 minuts, la teva plaça queda lliure i l'entrada ja no val. S'apaga sol en acabar.",
+    "on": "Encendre",
+    "off": "Apagar",
+    "later": "Podràs encendre'l des de 3 hores abans de l'esdeveniment.",
+    "none": "Aquest mòbil no pot avisar per Bluetooth. La teva entrada val igual.",
+    "notification": "El teu mòbil avisa que encara ets a l'esdeveniment"
   }
 }

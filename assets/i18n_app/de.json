@@ -89,5 +89,15 @@
     "show_nick": "Meinen @Nick zeigen",
     "create": "Link erstellen",
     "share_text": "Lädst du mich auf einen Drink ein?"
+  },
+  "gate_beacon": {
+    "title_on": "Dein Handy meldet, dass du noch da bist",
+    "title_off": "Bluetooth für dein Ticket einschalten",
+    "body": "Dieses Event zählt, wer geht. Die Handys des Clubs empfangen einen Code, ohne deinen Namen oder Standort. 30 Minuten nach dem Verlassen wird dein Platz frei und dein Ticket ungültig. Am Ende schaltet es sich selbst aus.",
+    "on": "Einschalten",
+    "off": "Ausschalten",
+    "later": "Ab 3 Stunden vor dem Event kannst du es einschalten.",
+    "none": "Dieses Handy kann das nicht per Bluetooth melden. Dein Ticket gilt trotzdem.",
+    "notification": "Dein Handy meldet, dass du noch beim Event bist"
   }
 }

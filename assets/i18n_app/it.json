@@ -89,5 +89,15 @@
     "show_nick": "Mostra il mio @nick",
     "create": "Crea link",
     "share_text": "Mi offri un drink?"
+  },
+  "gate_beacon": {
+    "title_on": "Il tuo telefono segnala che sei ancora qui",
+    "title_off": "Attiva il Bluetooth del tuo biglietto",
+    "body": "Questo evento conta chi se ne va. I telefoni del locale rilevano un codice, senza il tuo nome né la tua posizione. 30 minuti dopo l'uscita il tuo posto si libera e il biglietto non vale più. Si spegne da solo alla fine.",
+    "on": "Attiva",
+    "off": "Disattiva",
+    "later": "Potrai attivarlo da 3 ore prima dell'evento.",
+    "none": "Questo telefono non può segnalarlo via Bluetooth. Il tuo biglietto vale lo stesso.",
+    "notification": "Il tuo telefono segnala che sei ancora all'evento"
   }
 }

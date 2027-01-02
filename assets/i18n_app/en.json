@@ -89,5 +89,15 @@
     "show_nick": "Show my @nick",
     "create": "Create link",
     "share_text": "Buy me a drink?"
+  },
+  "gate_beacon": {
+    "title_on": "Your phone says you're still here",
+    "title_off": "Turn on your ticket's Bluetooth",
+    "body": "This event counts who leaves. The venue's phones pick up a code, without your name or location. 30 minutes after you leave, your spot is freed and your ticket stops working. It turns off by itself at the end.",
+    "on": "Turn on",
+    "off": "Turn off",
+    "later": "You can turn it on from 3 hours before the event.",
+    "none": "This phone can't do this over Bluetooth. Your ticket works just the same.",
+    "notification": "Your phone says you're still at the event"
   }
 }

@@ -89,5 +89,15 @@
     "show_nick": "Arată @nick-ul meu",
     "create": "Creează link",
     "share_text": "Îmi oferi o băutură?"
+  },
+  "gate_beacon": {
+    "title_on": "Telefonul tău arată că ești încă aici",
+    "title_off": "Pornește Bluetooth-ul biletului",
+    "body": "Acest eveniment numără cine pleacă. Telefoanele localului detectează un cod, fără numele sau locația ta. La 30 de minute după ce ieși, locul se eliberează, iar biletul nu mai este valabil. Se oprește singur la final.",
+    "on": "Pornește",
+    "off": "Oprește",
+    "later": "Îl poți porni cu 3 ore înainte de eveniment.",
+    "none": "Acest telefon nu poate face asta prin Bluetooth. Biletul tău este valabil oricum.",
+    "notification": "Telefonul tău arată că ești încă la eveniment"
   }
 }
